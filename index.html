@@ -1,0 +1,4333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#0a0a0a">
+    <title>NEON NEBULA PRO - Premium HTML5 Game Engine</title>
+    <style>
+        /* ========================================
+           PROFESSIONAL GAME STYLING SYSTEM
+           Premium Edition - $1000 Value
+        ======================================== */
+        
+        :root {
+            /* Neon Color Palette */
+            --neon-blue: #00f3ff;
+            --neon-pink: #ff00ff;
+            --neon-purple: #bc13fe;
+            --neon-green: #39ff14;
+            --neon-orange: #ff6600;
+            --neon-yellow: #ffff00;
+            --neon-red: #ff0040;
+            
+            /* UI Colors */
+            --bg-dark: #0a0a0a;
+            --bg-overlay: rgba(0, 0, 0, 0.95);
+            --border-glow: rgba(0, 243, 255, 0.5);
+            
+            /* Typography */
+            --font-main: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            --font-display: 'Impact', 'Arial Black', sans-serif;
+            
+            /* Animations */
+            --transition-fast: 0.2s ease;
+            --transition-smooth: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-bounce: 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+        
+        /* Global Reset & Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body, html {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: #000000;
+            font-family: var(--font-main);
+            color: white;
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        /* Game Container - Fills the screen without letterboxing */
+        #gameContainer {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #000000;
+            z-index: 1;
+            overflow: hidden;
+        }
+        
+        /* Canvas Styling - Full width/height with proper scaling */
+        #gameCanvas {
+            display: block;
+            position: absolute;
+            top: 0;
+            left: 0;
+            background: #0a0a0a;
+            -ms-interpolation-mode: nearest-neighbor; /* IE */
+            image-rendering: -moz-crisp-edges;        /* Firefox */
+            image-rendering: -webkit-optimize-contrast; /* Safari */
+            image-rendering: crisp-edges;
+            image-rendering: pixelated;               /* Chrome/Edge */
+        }
+        
+        /* ========================================
+           OVERLAY SYSTEM
+        ======================================== */
+        
+        .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+            -webkit-backdrop-filter: blur(10px);
+            backdrop-filter: blur(10px);
+            background: var(--bg-overlay);
+            animation: fadeIn 0.3s ease;
+        }
+        
+        .overlay.hidden {
+            display: none;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        /* ========================================
+           TYPOGRAPHY SYSTEM
+        ======================================== */
+        
+        .title-main {
+            font-family: var(--font-display);
+            font-size: clamp(2rem, 8vw, 6rem);
+            font-weight: 900;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            background: linear-gradient(45deg, var(--neon-blue), var(--neon-pink), var(--neon-purple));
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientFlow 3s ease infinite;
+            text-shadow: 0 0 30px rgba(0, 243, 255, 0.5);
+            margin-bottom: 2rem;
+        }
+        
+        @keyframes gradientFlow {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            color: var(--neon-blue);
+            text-shadow: 0 0 10px var(--neon-blue);
+            margin-bottom: 3rem;
+            opacity: 0.9;
+        }
+        
+        /* ========================================
+           BUTTON SYSTEM
+        ======================================== */
+        
+        .btn {
+            position: relative;
+            padding: 1rem 3rem;
+            margin: 0.5rem;
+            border: 2px solid var(--neon-blue);
+            background: transparent;
+            color: var(--neon-blue);
+            font-size: 1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            overflow: hidden;
+            font-family: var(--font-main);
+        }
+        
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: var(--neon-blue);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+            z-index: -1;
+        }
+        
+        .btn:hover {
+            color: black;
+            box-shadow: 0 0 30px var(--neon-blue), inset 0 0 20px rgba(0, 243, 255, 0.3);
+            transform: translateY(-2px);
+        }
+        
+        .btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+        
+        .btn:active {
+            transform: translateY(0);
+        }
+        
+        .btn-secondary {
+            border-color: var(--neon-pink);
+            color: var(--neon-pink);
+        }
+        
+        .btn-secondary::before {
+            background: var(--neon-pink);
+        }
+        
+        .btn-secondary:hover {
+            box-shadow: 0 0 30px var(--neon-pink);
+        }
+        
+        .btn-success {
+            border-color: var(--neon-green);
+            color: var(--neon-green);
+        }
+        
+        .btn-success::before {
+            background: var(--neon-green);
+        }
+        
+        /* ========================================
+           PANEL SYSTEM
+        ======================================== */
+        
+        .panel {
+            background: rgba(10, 10, 20, 0.95);
+            border: 2px solid var(--neon-blue);
+            border-radius: 20px;
+            padding: 3rem;
+            box-shadow: 0 0 50px rgba(0, 243, 255, 0.3), inset 0 0 30px rgba(0, 243, 255, 0.1);
+            -webkit-backdrop-filter: blur(20px);
+            backdrop-filter: blur(20px);
+            max-width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: slideUp 0.4s ease;
+        }
+        
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .panel-title {
+            font-size: 2.5rem;
+            font-weight: 900;
+            text-align: center;
+            color: var(--neon-blue);
+            text-shadow: 0 0 20px var(--neon-blue);
+            margin-bottom: 2rem;
+            text-transform: uppercase;
+        }
+        
+        /* ========================================
+           FORM CONTROLS
+        ======================================== */
+        
+        .form-group {
+            margin: 1.5rem 0;
+            text-align: center;
+        }
+        
+        .form-label {
+            display: block;
+            font-size: 1.1rem;
+            color: var(--neon-blue);
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        
+        select, input[type="range"], input[type="text"] {
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid var(--neon-blue);
+            color: var(--neon-blue);
+            padding: 0.75rem 1.5rem;
+            font-size: 1rem;
+            border-radius: 10px;
+            font-family: var(--font-main);
+            transition: var(--transition-fast);
+            min-width: 200px;
+        }
+        
+        select:focus, input:focus {
+            outline: none;
+            border-color: var(--neon-pink);
+            box-shadow: 0 0 20px rgba(255, 0, 255, 0.5);
+        }
+        
+        input[type="range"] {
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 8px;
+            background: rgba(0, 243, 255, 0.2);
+            border-radius: 5px;
+            outline: none;
+        }
+        
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            background: var(--neon-blue);
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 0 10px var(--neon-blue);
+        }
+        
+        input[type="range"]::-moz-range-thumb {
+            width: 20px;
+            height: 20px;
+            background: var(--neon-blue);
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 0 10px var(--neon-blue);
+        }
+        
+        input[type="range"]::-moz-range-track {
+            background: rgba(0, 243, 255, 0.2);
+            height: 8px;
+            border-radius: 5px;
+        }
+        
+        input[type="range"]::-ms-thumb {
+            width: 20px;
+            height: 20px;
+            background: var(--neon-blue);
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+        
+        input[type="range"]::-ms-track {
+            background: transparent;
+            border-color: transparent;
+            color: transparent;
+            height: 8px;
+        }
+        
+        input[type="range"]::-ms-fill-lower {
+            background: rgba(0, 243, 255, 0.2);
+            border-radius: 5px;
+        }
+        
+        /* ========================================
+           HUD (Heads-Up Display)
+        ======================================== */
+        
+        #hud {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            z-index: 50;
+            pointer-events: none;
+        }
+        
+        .hud-item {
+            background: rgba(0, 0, 0, 0.7);
+            border: 2px solid var(--neon-blue);
+            border-radius: 15px;
+            padding: 1rem 2rem;
+            -webkit-backdrop-filter: blur(10px);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 0 20px rgba(0, 243, 255, 0.3);
+        }
+        
+        .hud-label {
+            font-size: 0.9rem;
+            color: var(--neon-blue);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            opacity: 0.8;
+        }
+        
+        .hud-value {
+            font-size: 2rem;
+            font-weight: 900;
+            color: white;
+            text-shadow: 0 0 10px var(--neon-blue);
+            margin-top: 0.25rem;
+        }
+        
+        /* ========================================
+           SHOP GRID
+        ======================================== */
+        
+        .shop-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+            max-width: 1200px;
+        }
+        
+        .shop-item {
+            background: rgba(0, 0, 0, 0.5);
+            border: 2px solid var(--neon-purple);
+            border-radius: 15px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: var(--transition-smooth);
+            cursor: pointer;
+        }
+        
+        .shop-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 40px rgba(188, 19, 254, 0.5);
+            border-color: var(--neon-pink);
+        }
+        
+        .shop-item-preview {
+            width: 100%;
+            height: 150px;
+            background: linear-gradient(135deg, var(--neon-blue), var(--neon-purple));
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+        }
+        
+        .shop-item-name {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--neon-blue);
+            margin-bottom: 0.5rem;
+        }
+        
+        .shop-item-price {
+            font-size: 1.1rem;
+            color: var(--neon-green);
+            margin-bottom: 1rem;
+        }
+        
+        .shop-item-locked {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        /* ========================================
+           ACHIEVEMENTS SYSTEM
+        ======================================== */
+        
+        .achievements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .achievement {
+            background: rgba(0, 0, 0, 0.6);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: var(--transition-smooth);
+        }
+        
+        .achievement.unlocked {
+            border-color: var(--neon-green);
+            box-shadow: 0 0 20px rgba(57, 255, 20, 0.3);
+        }
+        
+        .achievement-icon {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+            filter: grayscale(100%);
+        }
+        
+        .achievement.unlocked .achievement-icon {
+            filter: grayscale(0%);
+            animation: bounce 0.6s ease;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+        
+        .achievement-title {
+            font-size: 1rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 0.5rem;
+        }
+        
+        .achievement-desc {
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.6);
+        }
+        
+        /* ========================================
+           LEADERBOARD
+        ======================================== */
+        
+        .leaderboard {
+            width: 100%;
+            max-width: 600px;
+            margin: 2rem auto;
+        }
+        
+        .leaderboard-entry {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid var(--neon-blue);
+            border-radius: 10px;
+            padding: 1rem 1.5rem;
+            margin-bottom: 1rem;
+            transition: var(--transition-fast);
+        }
+        
+        .leaderboard-entry:hover {
+            background: rgba(0, 243, 255, 0.1);
+            transform: translateX(10px);
+        }
+        
+        .leaderboard-rank {
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: var(--neon-pink);
+            min-width: 50px;
+        }
+        
+        .leaderboard-name {
+            flex: 1;
+            font-size: 1.1rem;
+            color: white;
+        }
+        
+        .leaderboard-score {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--neon-green);
+        }
+        
+        /* ========================================
+           PROGRESS BARS
+        ======================================== */
+        
+        .progress-container {
+            width: 100%;
+            height: 30px;
+            background: rgba(0, 0, 0, 0.5);
+            border: 2px solid var(--neon-blue);
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+            margin: 1rem 0;
+        }
+        
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--neon-blue), var(--neon-purple));
+            border-radius: 13px;
+            transition: width 0.3s ease;
+            box-shadow: 0 0 20px var(--neon-blue);
+        }
+        
+        .progress-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-weight: 700;
+            color: white;
+            text-shadow: 0 0 10px black;
+        }
+        
+        /* ========================================
+           MODAL NOTIFICATIONS
+        ======================================== */
+        
+        .notification {
+            position: fixed;
+            top: 100px;
+            right: 2rem;
+            background: rgba(0, 0, 0, 0.9);
+            border: 2px solid var(--neon-green);
+            border-radius: 15px;
+            padding: 1.5rem 2rem;
+            box-shadow: 0 0 30px rgba(57, 255, 20, 0.5);
+            z-index: 1000;
+            animation: slideInRight 0.4s ease, fadeOut 0.3s ease 2.7s forwards;
+        }
+        
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        @keyframes fadeOut {
+            to {
+                opacity: 0;
+                transform: translateX(100px);
+            }
+        }
+        
+        /* ========================================
+           RESPONSIVE DESIGN
+        ======================================== */
+        
+        @media (max-width: 768px) {
+            .title-main {
+                font-size: 2.5rem;
+            }
+            
+            .panel {
+                padding: 1.5rem 1rem;
+            }
+            
+            .shop-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .btn {
+                padding: 0.75rem 1.5rem;
+                font-size: 0.85rem;
+            }
+            
+            #hud {
+                padding: 0.75rem;
+                flex-wrap: wrap;
+                gap: 0.5rem;
+            }
+            
+            .hud-item {
+                padding: 0.5rem 1rem;
+            }
+            
+            .hud-value {
+                font-size: 1.2rem;
+            }
+            
+            .hud-label {
+                font-size: 0.7rem;
+            }
+            
+            .subtitle {
+                font-size: 1rem;
+            }
+            
+            .panel-title {
+                font-size: 1.8rem;
+            }
+        }
+        
+        /* Extra small screens */
+        @media (max-width: 480px) {
+            .title-main {
+                font-size: 2rem;
+                letter-spacing: 0.05em;
+            }
+            
+            .panel {
+                padding: 1rem 0.75rem;
+                border-radius: 15px;
+            }
+            
+            .btn {
+                padding: 0.6rem 1rem;
+                font-size: 0.8rem;
+                margin: 0.3rem;
+            }
+            
+            .hud-item {
+                padding: 0.4rem 0.75rem;
+            }
+            
+            .hud-value {
+                font-size: 1rem;
+            }
+            
+            .shop-grid {
+                gap: 1rem;
+            }
+            
+            .shop-item {
+                padding: 1rem;
+            }
+            
+            .achievements-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 1rem;
+            }
+            
+            .leaderboard-entry {
+                padding: 0.75rem 1rem;
+            }
+        }
+        
+        /* Large screens */
+        @media (min-width: 1200px) {
+            .title-main {
+                font-size: 7rem;
+            }
+            
+            .panel {
+                padding: 4rem;
+                max-width: 1000px;
+            }
+            
+            .btn {
+                padding: 1.25rem 4rem;
+                font-size: 1.1rem;
+            }
+            
+            .hud-item {
+                padding: 1.5rem 2.5rem;
+            }
+            
+            .hud-value {
+                font-size: 2.5rem;
+            }
+            
+            .shop-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+        
+        /* Extra large screens */
+        @media (min-width: 1920px) {
+            .title-main {
+                font-size: 8rem;
+            }
+            
+            .panel-title {
+                font-size: 3rem;
+            }
+            
+            .shop-grid {
+                grid-template-columns: repeat(5, 1fr);
+            }
+        }
+        
+        /* Tablet specific */
+        @media (min-width: 768px) and (max-width: 1024px) {
+            .shop-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .achievements-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+        
+        /* Landscape orientation requirements for mobile */
+        @media (orientation: portrait) and (max-width: 768px) {
+            .orientation-warning {
+                display: flex !important;
+            }
+            
+            #startScreen, #gameCanvas, #hud, #settingsPanel, #shopPanel, 
+            #achievementsPanel, #leaderboardPanel, #tutorialPanel, 
+            #gameOverPanel, #pausePanel {
+                display: none !important;
+            }
+            
+            body {
+                overflow: hidden;
+            }
+        }
+        
+        /* ========================================
+           LANDSCAPE ONLY WARNING FOR MOBILE
+        ======================================== */
+        
+        .orientation-warning {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #0a0a1a 0%, #1a0a2a 50%, #0a0a0a 100%);
+            z-index: 99999;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 2rem;
+        }
+        
+        .orientation-warning-icon {
+            font-size: 5rem;
+            margin-bottom: 2rem;
+            animation: rotate-phone 2s ease-in-out infinite;
+        }
+        
+        @keyframes rotate-phone {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(-20deg); }
+            75% { transform: rotate(20deg); }
+        }
+        
+        .orientation-warning-title {
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--neon-blue);
+            text-shadow: 0 0 20px var(--neon-blue);
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+        }
+        
+        .orientation-warning-text {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.8);
+            max-width: 400px;
+            line-height: 1.6;
+        }
+        
+        .orientation-warning-arrow {
+            font-size: 3rem;
+            margin-top: 2rem;
+            animation: bounce-arrow 1s ease-in-out infinite;
+        }
+        
+        @keyframes bounce-arrow {
+            0%, 100% { transform: translateX(0); }
+            50% { transform: translateX(20px); }
+        }
+        
+        /* Hide orientation warning on non-mobile */
+        @media (min-width: 769px) {
+            .orientation-warning {
+                display: none !important;
+            }
+        }
+        
+        /* Safe area insets for notched devices */
+        @supports (padding: max(0px)) {
+            #hud {
+                padding-left: max(1rem, env(safe-area-inset-left));
+                padding-right: max(1rem, env(safe-area-inset-right));
+                padding-top: max(0.75rem, env(safe-area-inset-top));
+            }
+            
+            .overlay {
+                padding-left: max(1rem, env(safe-area-inset-left));
+                padding-right: max(1rem, env(safe-area-inset-right));
+            }
+            
+            .btn {
+                margin-left: max(0.25rem, env(safe-area-inset-left));
+                margin-right: max(0.25rem, env(safe-area-inset-right));
+            }
+        }
+        
+        /* Touch optimization */
+        @media (hover: none) and (pointer: coarse) {
+            .btn:hover {
+                transform: none;
+                box-shadow: none;
+            }
+            
+            .btn:active {
+                transform: scale(0.95);
+                box-shadow: 0 0 30px var(--neon-blue);
+            }
+            
+            .btn-secondary:active {
+                box-shadow: 0 0 30px var(--neon-pink);
+            }
+            
+            .btn-success:active {
+                box-shadow: 0 0 30px var(--neon-green);
+            }
+            
+            .shop-item:hover {
+                transform: none;
+            }
+            
+            .shop-item:active {
+                transform: scale(0.98);
+                box-shadow: 0 5px 20px rgba(188, 19, 254, 0.5);
+            }
+            
+            .leaderboard-entry:hover {
+                transform: none;
+            }
+            
+            .leaderboard-entry:active {
+                background: rgba(0, 243, 255, 0.15);
+            }
+        }
+        
+        /* High DPI displays */
+        @media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+            #gameCanvas {
+                image-rendering: -webkit-optimize-contrast;
+                image-rendering: crisp-edges;
+            }
+        }
+        
+        /* Prevent text selection on mobile */
+        @media (max-width: 768px) {
+            body {
+                -webkit-user-select: none;
+                -moz-user-select: none;
+                -ms-user-select: none;
+                user-select: none;
+                -webkit-touch-callout: none;
+            }
+        }
+        
+        /* ========================================
+           LOADING SCREEN
+        ======================================== */
+        
+        .loading-screen {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--bg-dark);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+        }
+        
+        .loader {
+            width: 100px;
+            height: 100px;
+            border: 5px solid rgba(0, 243, 255, 0.2);
+            border-top-color: var(--neon-blue);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        .loading-text {
+            margin-top: 2rem;
+            font-size: 1.5rem;
+            color: var(--neon-blue);
+            text-shadow: 0 0 10px var(--neon-blue);
+        }
+        
+        /* ========================================
+           CUSTOM SCROLLBAR
+        ======================================== */
+        
+        ::-webkit-scrollbar {
+            width: 12px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 10px;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: var(--neon-blue);
+            border-radius: 10px;
+            box-shadow: 0 0 10px var(--neon-blue);
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--neon-pink);
+        }
+        
+        /* ========================================
+           PARTICLE EFFECTS (CSS)
+        ======================================== */
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+        }
+        
+        /* ========================================
+           ACCESSIBILITY
+        ======================================== */
+        
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+        
+        /* Focus styles for keyboard navigation */
+        button:focus-visible,
+        select:focus-visible,
+        input:focus-visible {
+            outline: 3px solid var(--neon-pink);
+            outline-offset: 2px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ========================================
+         LOADING SCREEN
+    ======================================== -->
+    <div id="loadingScreen" class="loading-screen">
+        <div class="loader"></div>
+        <div class="loading-text" id="loadingText">INITIALIZING GAME ENGINE...</div>
+    </div>
+
+    <!-- ========================================
+         ORIENTATION WARNING (Mobile Only)
+    ======================================== -->
+    <div class="orientation-warning" id="orientationWarning">
+        <div class="orientation-warning-icon">📱</div>
+        <div class="orientation-warning-title">يرجى تدوير الجهاز</div>
+        <div class="orientation-warning-text">
+            هذه اللعبة تعمل بشكل أفضل في الوضع الأفقي (Landscape). 
+            Please rotate your device to landscape mode for the best experience.
+        </div>
+        <div class="orientation-warning-arrow">➡️</div>
+    </div>
+
+    <!-- ========================================
+         MAIN GAME CANVAS
+    ======================================== -->
+    <canvas id="gameCanvas"></canvas>
+
+    <!-- ========================================
+         HUD (HEADS-UP DISPLAY)
+    ======================================== -->
+    <div id="hud" class="hidden">
+        <div class="hud-item">
+            <div class="hud-label" id="hudScoreLabel">Score</div>
+            <div class="hud-value" id="hudScore">0</div>
+        </div>
+        <div class="hud-item">
+            <div class="hud-label" id="hudLevelLabel">Level</div>
+            <div class="hud-value" id="hudLevel">1</div>
+        </div>
+        <div class="hud-item">
+            <div class="hud-label" id="hudCoinsLabel">Coins</div>
+            <div class="hud-value" id="hudCoins">0</div>
+        </div>
+        <div class="hud-item">
+            <div class="hud-label" id="hudHighScoreLabel">High Score</div>
+            <div class="hud-value" id="hudHighScore">0</div>
+        </div>
+    </div>
+
+    <!-- ========================================
+         START SCREEN
+    ======================================== -->
+    <div id="startScreen" class="overlay">
+        <h1 class="title-main" id="gameTitle">NEON NEBULA</h1>
+        <div class="subtitle" id="gameSubtitle">Premium Edition</div>
+        <div style="display: flex; flex-wrap: wrap; justify-content: center; max-width: 800px;">
+            <button class="btn" onclick="GameController.startGame('classic')" id="playBtn">🎮 PLAY CLASSIC</button>
+            <button class="btn btn-secondary" onclick="GameController.startGame('endless')" id="endlessBtn">♾️ ENDLESS MODE</button>
+            <button class="btn btn-secondary" onclick="GameController.startGame('timeattack')" id="timeAttackBtn">⏱️ TIME ATTACK</button>
+            <button class="btn" onclick="UIManager.showSettings()" id="settingsBtn">⚙️ SETTINGS</button>
+            <button class="btn" onclick="UIManager.showShop()" id="shopBtn">🛒 SHOP</button>
+            <button class="btn" onclick="UIManager.showAchievements()" id="achievementsBtn">🏆 ACHIEVEMENTS</button>
+            <button class="btn" onclick="UIManager.showLeaderboard()" id="leaderboardBtn">📊 LEADERBOARD</button>
+            <button class="btn btn-success" onclick="UIManager.showTutorial()" id="tutorialBtn">❓ HOW TO PLAY</button>
+        </div>
+    </div>
+
+    <!-- ========================================
+         SETTINGS PANEL
+    ======================================== -->
+    <div id="settingsPanel" class="overlay hidden">
+        <div class="panel">
+            <h2 class="panel-title" id="settingsTitle">⚙️ SETTINGS</h2>
+            
+            <div class="form-group">
+                <label class="form-label" id="langLabel">🌍 Language:</label>
+                <select id="langSelect" onchange="I18nSystem.setLanguage(this.value)">
+                    <option value="en">English</option>
+                    <option value="ar">العربية</option>
+                    <option value="fr">Français</option>
+                    <option value="de">Deutsch</option>
+                    <option value="es">Español</option>
+                    <option value="it">Italiano</option>
+                    <option value="pt">Português</option>
+                    <option value="ru">Русский</option>
+                    <option value="zh">中文</option>
+                    <option value="ja">日本語</option>
+                    <option value="ko">한국어</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label" id="volLabel">🔊 Master Volume: <span id="volValue">50%</span></label>
+                <input type="range" min="0" max="100" value="50" id="volRange" oninput="AudioEngine.setMasterVolume(this.value)">
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label" id="musicVolLabel">🎵 Music Volume: <span id="musicVolValue">70%</span></label>
+                <input type="range" min="0" max="100" value="70" id="musicVolRange" oninput="AudioEngine.setMusicVolume(this.value)">
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label" id="sfxVolLabel">🎺 SFX Volume: <span id="sfxVolValue">80%</span></label>
+                <input type="range" min="0" max="100" value="80" id="sfxVolRange" oninput="AudioEngine.setSFXVolume(this.value)">
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label" id="qualityLabel">🎨 Graphics Quality:</label>
+                <select id="qualitySelect" onchange="EngineConfig.setQuality(this.value)">
+                    <option value="low" id="qualityLow">Low (Better Performance)</option>
+                    <option value="medium" id="qualityMedium" selected>Medium</option>
+                    <option value="high" id="qualityHigh">High (Better Visuals)</option>
+                    <option value="ultra" id="qualityUltra">Ultra (Best Quality)</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label" id="controlLabel">🕹️ Control Style:</label>
+                <select id="controlSelect" onchange="InputManager.setControlStyle(this.value)">
+                    <option value="space" id="controlSpace">Space Bar</option>
+                    <option value="click" id="controlClick">Mouse Click</option>
+                    <option value="touch" id="controlTouch">Touch (Mobile)</option>
+                    <option value="all" id="controlAll" selected>All Controls</option>
+                </select>
+            </div>
+            
+            <div style="margin-top: 2rem;">
+                <button class="btn btn-secondary" id="resetBtn" onclick="SaveSystem.resetProgress()">🔄 RESET PROGRESS</button>
+                <button class="btn" id="saveCloseBtn" onclick="UIManager.hideSettings()">✅ SAVE & CLOSE</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================
+         SHOP PANEL
+    ======================================== -->
+    <div id="shopPanel" class="overlay hidden">
+        <div class="panel">
+            <h2 class="panel-title" id="shopTitle">🛒 SHOP</h2>
+            <div style="text-align: center; margin-bottom: 2rem;">
+                <span style="font-size: 1.5rem; color: var(--neon-green);">💰 <span id="yourCoinsLabel">Your Coins</span>: <span id="shopCoins">0</span></span>
+            </div>
+            
+            <div class="shop-grid" id="shopGrid">
+                <!-- Items will be dynamically generated by ShopSystem -->
+            </div>
+            
+            <button class="btn" id="shopBackBtn" onclick="UIManager.hideShop()">⬅️ BACK</button>
+        </div>
+    </div>
+
+    <!-- ========================================
+         ACHIEVEMENTS PANEL
+    ======================================== -->
+    <div id="achievementsPanel" class="overlay hidden">
+        <div class="panel">
+            <h2 class="panel-title" id="achievementsTitle">🏆 ACHIEVEMENTS</h2>
+            <div style="text-align: center; margin-bottom: 2rem;">
+                <span style="font-size: 1.3rem; color: var(--neon-blue);"><span id="unlockedLabel">Unlocked</span>: <span id="achievementCount">0</span> / <span id="achievementTotal">0</span></span>
+            </div>
+            
+            <div class="achievements-grid" id="achievementsGrid">
+                <!-- Achievements will be dynamically generated -->
+            </div>
+            
+            <button class="btn" id="achievementsBackBtn" onclick="UIManager.hideAchievements()">⬅️ BACK</button>
+        </div>
+    </div>
+
+    <!-- ========================================
+         LEADERBOARD PANEL
+    ======================================== -->
+    <div id="leaderboardPanel" class="overlay hidden">
+        <div class="panel">
+            <h2 class="panel-title" id="leaderboardTitle">📊 LEADERBOARD</h2>
+            
+            <div class="form-group">
+                <label class="form-label" id="selectModeLabel">Select Mode:</label>
+                <select id="leaderboardMode" onchange="LeaderboardSystem.displayLeaderboard(this.value)">
+                    <option value="classic" id="lbClassic">Classic Mode</option>
+                    <option value="endless" id="lbEndless">Endless Mode</option>
+                    <option value="timeattack" id="lbTimeAttack">Time Attack</option>
+                </select>
+            </div>
+            
+            <div class="leaderboard" id="leaderboardList">
+                <!-- Leaderboard entries will be dynamically generated -->
+            </div>
+            
+            <button class="btn" id="leaderboardBackBtn" onclick="UIManager.hideLeaderboard()">⬅️ BACK</button>
+        </div>
+    </div>
+
+    <!-- ========================================
+         TUTORIAL PANEL
+    ======================================== -->
+    <div id="tutorialPanel" class="overlay hidden">
+        <div class="panel">
+            <h2 class="panel-title" id="tutorialTitle">❓ HOW TO PLAY</h2>
+            <div style="max-width: 600px; text-align: left; color: rgba(255,255,255,0.9); line-height: 1.8;" id="tutorialContent">
+                <h3 style="color: var(--neon-blue); margin-top: 1.5rem;" id="tutorialControlsTitle">🎮 CONTROLS</h3>
+                <ul id="tutorialControlsList">
+                    <li><strong>Space Bar / Click / Tap:</strong> Jump</li>
+                    <li><strong>Hold:</strong> Continuous jump (advanced mode)</li>
+                </ul>
+                
+                <h3 style="color: var(--neon-blue); margin-top: 1.5rem;" id="tutorialObjectiveTitle">🎯 OBJECTIVE</h3>
+                <ul id="tutorialObjectiveList">
+                    <li>Navigate through obstacles</li>
+                    <li>Collect coins for shop purchases</li>
+                    <li>Survive as long as possible</li>
+                    <li>Beat your high score!</li>
+                </ul>
+                
+                <h3 style="color: var(--neon-blue); margin-top: 1.5rem;" id="tutorialModesTitle">🌟 GAME MODES</h3>
+                <ul id="tutorialModesList">
+                    <li><strong>Classic:</strong> Traditional gameplay with increasing difficulty</li>
+                    <li><strong>Endless:</strong> Non-stop action, no limits!</li>
+                    <li><strong>Time Attack:</strong> Score as much as possible in 60 seconds</li>
+                </ul>
+                
+                <h3 style="color: var(--neon-blue); margin-top: 1.5rem;" id="tutorialTipsTitle">💡 TIPS</h3>
+                <ul id="tutorialTipsList">
+                    <li>Time your jumps carefully</li>
+                    <li>Collect power-ups for special abilities</li>
+                    <li>Unlock achievements for bonus coins</li>
+                    <li>Purchase skins and upgrades in the shop</li>
+                </ul>
+            </div>
+            <button class="btn btn-success" id="startPlayingBtn" onclick="UIManager.hideTutorial(); GameController.startGame('classic');" style="margin-top: 2rem;">🚀 START PLAYING!</button>
+            <button class="btn" id="tutorialBackBtn" onclick="UIManager.hideTutorial()">⬅️ BACK</button>
+        </div>
+    </div>
+
+    <!-- ========================================
+         GAME OVER PANEL
+    ======================================== -->
+    <div id="gameOverPanel" class="overlay hidden">
+        <div class="panel">
+            <h2 class="panel-title" id="gameOverTitle" style="color: var(--neon-red);">💀 GAME OVER</h2>
+            
+            <div style="margin: 2rem 0; text-align: center;">
+                <div style="font-size: 1.3rem; color: var(--neon-blue); margin-bottom: 1rem;" id="finalScoreLabel">FINAL SCORE</div>
+                <div style="font-size: 4rem; font-weight: 900; color: white; text-shadow: 0 0 20px var(--neon-blue);" id="finalScore">0</div>
+                
+                <div style="margin-top: 2rem; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; max-width: 400px; margin: 2rem auto;">
+                    <div style="background: rgba(0,0,0,0.5); padding: 1rem; border-radius: 10px; border: 1px solid var(--neon-green);">
+                        <div style="color: var(--neon-green); font-size: 0.9rem;" id="coinsEarnedLabel">Coins Earned</div>
+                        <div style="font-size: 1.8rem; font-weight: 700;" id="coinsEarned">0</div>
+                    </div>
+                    <div style="background: rgba(0,0,0,0.5); padding: 1rem; border-radius: 10px; border: 1px solid var(--neon-pink);">
+                        <div style="color: var(--neon-pink); font-size: 0.9rem;" id="bestScoreLabel">Best Score</div>
+                        <div style="font-size: 1.8rem; font-weight: 700;" id="bestScore">0</div>
+                    </div>
+                </div>
+                
+                <div id="newRecordBadge" class="hidden" style="margin-top: 1rem; padding: 1rem; background: linear-gradient(45deg, var(--neon-green), var(--neon-blue)); border-radius: 10px; font-size: 1.5rem; font-weight: 900; animation: pulse 1s infinite;">
+                    🎉 <span id="newRecordText">NEW RECORD!</span> 🎉
+                </div>
+            </div>
+            
+            <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem;">
+                <button class="btn btn-success" id="playAgainBtn" onclick="GameController.restartGame()">🔄 PLAY AGAIN</button>
+                <button class="btn" id="viewLeaderboardBtn" onclick="UIManager.showLeaderboard()">📊 VIEW LEADERBOARD</button>
+                <button class="btn btn-secondary" id="gameOverMenuBtn" onclick="UIManager.returnToMenu()">🏠 MAIN MENU</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================
+         PAUSE PANEL
+    ======================================== -->
+    <div id="pausePanel" class="overlay hidden">
+        <div class="panel">
+            <h2 class="panel-title" id="pauseTitle">⏸️ PAUSED</h2>
+            <div style="display: flex; flex-direction: column; gap: 1rem;">
+                <button class="btn btn-success" id="resumeBtn" onclick="GameController.resumeGame()">▶️ RESUME</button>
+                <button class="btn" id="restartBtn" onclick="GameController.restartGame()">🔄 RESTART</button>
+                <button class="btn btn-secondary" id="pauseMenuBtn" onclick="UIManager.returnToMenu()">🏠 MAIN MENU</button>
+            </div>
+        </div>
+    </div>
+
+<!-- ========================================
+     JAVASCRIPT GAME ENGINE
+     Professional Architecture - $1000+ Value
+======================================== -->
+<script>
+"use strict";
+
+/* ========================================
+   BROWSER COMPATIBILITY POLYFILLS
+======================================== */
+
+// requestAnimationFrame polyfill
+(function() {
+    var lastTime = 0;
+    var vendors = ['ms', 'moz', 'webkit', 'o'];
+    for (var x = 0; x < vendors.length && !window.requestAnimationFrame; ++x) {
+        window.requestAnimationFrame = window[vendors[x] + 'RequestAnimationFrame'];
+        window.cancelAnimationFrame  = window[vendors[x] + 'CancelAnimationFrame'] ||
+                                       window[vendors[x] + 'CancelRequestAnimationFrame'];
+    }
+    if (!window.requestAnimationFrame) {
+        window.requestAnimationFrame = function(callback) {
+            var currTime = new Date().getTime();
+            var timeToCall = Math.max(0, 16 - (currTime - lastTime));
+            var id = window.setTimeout(function() { callback(currTime + timeToCall); }, timeToCall);
+            lastTime = currTime + timeToCall;
+            return id;
+        };
+    }
+    if (!window.cancelAnimationFrame) {
+        window.cancelAnimationFrame = function(id) { clearTimeout(id); };
+    }
+}());
+
+// Performance.now polyfill
+if (!window.performance || !window.performance.now) {
+    window.performance = window.performance || {};
+    var startTime = new Date().getTime();
+    window.performance.now = function() { return new Date().getTime() - startTime; };
+}
+
+// Canvas support check
+(function() {
+    var canvas = document.createElement('canvas');
+    if (!canvas.getContext) {
+        document.body.innerHTML = '<div style="color:white;text-align:center;padding:50px;font-family:sans-serif;">' +
+            '<h1>Browser Not Supported</h1>' +
+            '<p>Your browser does not support HTML5 Canvas. Please update your browser.</p>' +
+            '<p>Supported browsers: Chrome, Firefox, Safari, Edge</p></div>';
+        throw new Error('Canvas not supported');
+    }
+}());
+
+/* ========================================
+   GLOBAL CONFIGURATION
+======================================== */
+
+const EngineConfig = {
+    // Version Info
+    VERSION: '2.0.0',
+    BUILD: 'Premium',
+    
+    // Canvas Settings
+    canvas: null,
+    ctx: null,
+    
+    // Logical Resolution (fixed coordinate system for game logic)
+    // These are used for all game calculations - player position, obstacle spawning, etc.
+    width: 800,
+    height: 450,
+    
+    // Actual canvas pixel dimensions (for rendering)
+    canvasWidth: 800,
+    canvasHeight: 450,
+    
+    // Scale factors
+    scaleX: 1,
+    scaleY: 1,
+    
+    // Letterbox dimensions
+    offsetX: 0,
+    offsetY: 0,
+    
+    // Performance Settings
+    targetFPS: 60,
+    deltaTime: 0,
+    lastFrameTime: 0,
+    
+    // Quality Settings
+    quality: 'medium',
+    particleCount: 50,
+    shadowBlur: 20,
+    glowIntensity: 1,
+    
+    init() {
+        this.canvas = document.getElementById('gameCanvas');
+        this.ctx = this.canvas.getContext('2d');
+        this.resize();
+        
+        // Add resize event listener for orientation changes
+        window.addEventListener('resize', () => this.resize());
+        
+        // Handle orientation change specifically for mobile
+        window.addEventListener('orientationchange', () => {
+            // Small delay to ensure window dimensions are updated
+            setTimeout(() => this.resize(), 100);
+        });
+    },
+    
+    resize() {
+        const windowWidth = window.innerWidth;
+        const windowHeight = window.innerHeight;
+        
+        // Dynamic scaling: Fill the screen while maintaining aspect ratio
+        // Use 100% height and scale width proportionally to minimize letterboxing
+        const aspectRatio = this.width / this.height; // 800/450 = 1.777...
+        const windowAspectRatio = windowWidth / windowHeight;
+        
+        // Detect mobile landscape (wide screens with smaller height)
+        const isMobileLandscape = windowWidth > windowHeight && windowHeight < 500;
+        
+        let canvasWidth, canvasHeight;
+        
+        if (windowAspectRatio > aspectRatio) {
+            // Window is wider than 16:9 - fill height, scale width proportionally
+            canvasHeight = windowHeight;
+            canvasWidth = canvasHeight * aspectRatio;
+            
+            if (isMobileLandscape) {
+                // For mobile landscape: maximize width usage to minimize side letterboxing
+                // Use 95% of screen width for mobile landscape
+                const minWidthRatio = 0.95;
+                const minCanvasWidth = windowWidth * minWidthRatio;
+                
+                if (canvasWidth < minCanvasWidth) {
+                    canvasWidth = minCanvasWidth;
+                    canvasHeight = canvasWidth / aspectRatio;
+                }
+            } else {
+                // On regular wide screens (tablet landscape, desktop), use 85% min width
+                const minWidthRatio = 0.85;
+                const minCanvasWidth = windowWidth * minWidthRatio;
+                
+                if (canvasWidth < minCanvasWidth) {
+                    canvasWidth = minCanvasWidth;
+                    canvasHeight = canvasWidth / aspectRatio;
+                }
+            }
+        } else {
+            // Window is taller than 16:9 - fit to width, letterbox top/bottom
+            canvasWidth = windowWidth;
+            canvasHeight = canvasWidth / aspectRatio;
+        }
+        
+        // Set actual canvas size (pixel-perfect)
+        this.canvas.width = Math.floor(canvasWidth);
+        this.canvas.height = Math.floor(canvasHeight);
+        
+        // Store actual canvas pixel dimensions
+        this.canvasWidth = this.canvas.width;
+        this.canvasHeight = this.canvas.height;
+        
+        // Calculate scale factors - use the minimum to maintain aspect ratio
+        // but scale up to fill more of the screen
+        this.scaleX = this.canvasWidth / this.width;
+        this.scaleY = this.canvasHeight / this.height;
+        
+        // Use the smaller scale to preserve aspect ratio within the filled area
+        const scale = Math.min(this.scaleX, this.scaleY);
+        
+        // No letterbox offsets - canvas fills from edge to edge
+        this.offsetX = 0;
+        this.offsetY = 0;
+        
+        // Apply CSS to fill the screen (no centering needed)
+        this.canvas.style.width = '100%';
+        this.canvas.style.height = '100%';
+        this.canvas.style.left = '0';
+        this.canvas.style.top = '0';
+        
+        // Reset and apply scale transform to the context
+        // This ensures all drawing uses the logical coordinate system (800x450)
+        this.ctx.setTransform(1, 0, 0, 1, 0, 0); // Reset transform
+        this.ctx.scale(scale, scale);
+        
+        // Reinitialize background system to use logical dimensions
+        if (BackgroundSystem && BackgroundSystem.init) {
+            BackgroundSystem.stars = [];
+            BackgroundSystem.gridLines = [];
+            BackgroundSystem.init();
+        }
+    },
+    
+    // Helper method to convert screen X to logical X
+    screenToLogicalX(screenX) {
+        return (screenX - this.offsetX) / this.scaleX;
+    },
+    
+    // Helper method to convert screen Y to logical Y
+    screenToLogicalY(screenY) {
+        return (screenY - this.offsetY) / this.scaleY;
+    },
+    
+    setQuality(level) {
+        this.quality = level;
+        switch(level) {
+            case 'low':
+                this.particleCount = 20;
+                this.shadowBlur = 5;
+                this.glowIntensity = 0.5;
+                break;
+            case 'medium':
+                this.particleCount = 50;
+                this.shadowBlur = 15;
+                this.glowIntensity = 0.8;
+                break;
+            case 'high':
+                this.particleCount = 100;
+                this.shadowBlur = 25;
+                this.glowIntensity = 1.2;
+                break;
+            case 'ultra':
+                this.particleCount = 200;
+                this.shadowBlur = 35;
+                this.glowIntensity = 1.5;
+                break;
+        }
+    }
+};
+
+/* ========================================
+   INTERNATIONALIZATION SYSTEM
+======================================== */
+
+const I18nSystem = {
+    currentLang: 'en',
+    
+    translations: {
+        en: {
+            gameTitle: 'NEON NEBULA',
+            subtitle: 'Premium Edition',
+            play: 'PLAY CLASSIC',
+            endless: 'ENDLESS MODE',
+            timeAttack: 'TIME ATTACK',
+            settings: 'SETTINGS',
+            shop: 'SHOP',
+            achievements: 'ACHIEVEMENTS',
+            leaderboard: 'LEADERBOARD',
+            tutorial: 'HOW TO PLAY',
+            score: 'Score',
+            level: 'Level',
+            coins: 'Coins',
+            highScore: 'High Score',
+            gameOver: 'GAME OVER',
+            paused: 'PAUSED',
+            resume: 'RESUME',
+            restart: 'RESTART',
+            mainMenu: 'MAIN MENU',
+            loading: 'INITIALIZING GAME ENGINE...',
+            langLabel: '🌍 Language:',
+            volLabel: '🔊 Master Volume:',
+            musicVolLabel: '🎵 Music Volume:',
+            sfxVolLabel: '🎺 SFX Volume:',
+            qualityLabel: '🎨 Graphics Quality:',
+            controlLabel: '🕹️ Control Style:',
+            qualityLow: 'Low (Better Performance)',
+            qualityMedium: 'Medium',
+            qualityHigh: 'High (Better Visuals)',
+            qualityUltra: 'Ultra (Best Quality)',
+            controlSpace: 'Space Bar',
+            controlClick: 'Mouse Click',
+            controlTouch: 'Touch (Mobile)',
+            controlAll: 'All Controls',
+            resetProgress: 'RESET PROGRESS',
+            saveClose: 'SAVE & CLOSE',
+            yourCoins: 'Your Coins',
+            back: 'BACK',
+            unlocked: 'Unlocked',
+            selectMode: 'Select Mode:',
+            classicMode: 'Classic Mode',
+            endlessMode: 'Endless Mode',
+            timeAttackMode: 'Time Attack',
+            tutorialTitle: 'HOW TO PLAY',
+            tutorialControlsTitle: '🎮 CONTROLS',
+            tutorialControlsList: '<li><strong>Space Bar / Click / Tap:</strong> Jump</li><li><strong>Hold:</strong> Continuous jump (advanced mode)</li>',
+            tutorialObjectiveTitle: '🎯 OBJECTIVE',
+            tutorialObjectiveList: '<li>Navigate through obstacles</li><li>Collect coins for shop purchases</li><li>Survive as long as possible</li><li>Beat your high score!</li>',
+            tutorialModesTitle: '🌟 GAME MODES',
+            tutorialModesList: '<li><strong>Classic:</strong> Traditional gameplay with increasing difficulty</li><li><strong>Endless:</strong> Non-stop action, no limits!</li><li><strong>Time Attack:</strong> Score as much as possible in 60 seconds</li>',
+            tutorialTipsTitle: '💡 TIPS',
+            tutorialTipsList: '<li>Time your jumps carefully</li><li>Collect power-ups for special abilities</li><li>Unlock achievements for bonus coins</li><li>Purchase skins and upgrades in the shop</li>',
+            startPlaying: 'START PLAYING!',
+            finalScore: 'FINAL SCORE',
+            coinsEarned: 'Coins Earned',
+            bestScore: 'Best Score',
+            newRecord: 'NEW RECORD!',
+            playAgain: 'PLAY AGAIN',
+            viewLeaderboard: 'VIEW LEADERBOARD'
+        },
+        ar: {
+            gameTitle: 'سديم النيون',
+            subtitle: 'النسخة المميزة',
+            play: 'العب الكلاسيكي',
+            endless: 'وضع لا نهائي',
+            timeAttack: 'هجوم الوقت',
+            settings: 'الإعدادات',
+            shop: 'المتجر',
+            achievements: 'الإنجازات',
+            leaderboard: 'لوحة المتصدرين',
+            tutorial: 'كيفية اللعب',
+            score: 'النقاط',
+            level: 'المستوى',
+            coins: 'العملات',
+            highScore: 'أعلى نقاط',
+            gameOver: 'انتهت اللعبة',
+            paused: 'متوقف',
+            resume: 'استئناف',
+            restart: 'إعادة',
+            mainMenu: 'القائمة الرئيسية',
+            loading: 'جاري تحميل محرك اللعبة...',
+            langLabel: '🌍 اللغة:',
+            volLabel: '🔊 مستوى الصوت الرئيسي:',
+            musicVolLabel: '🎵 مستوى الموسيقى:',
+            sfxVolLabel: '🎺 مستوى المؤثرات:',
+            qualityLabel: '🎨 جودة الرسومات:',
+            controlLabel: '🕹️ أسلوب التحكم:',
+            qualityLow: 'منخفض (أداء أفضل)',
+            qualityMedium: 'متوسط',
+            qualityHigh: 'عالي (رسومات أفضل)',
+            qualityUltra: 'فائق (أعلى جودة)',
+            controlSpace: 'مسطرة الفراغ',
+            controlClick: 'النقر بالفأرة',
+            controlTouch: 'اللمس (موبايل)',
+            controlAll: 'جميع التحكمات',
+            resetProgress: 'إعادة ضبط التقدم',
+            saveClose: 'حفظ وإغلاق',
+            yourCoins: 'عملاتك',
+            back: 'رجوع',
+            unlocked: 'مفتوح',
+            selectMode: 'اختر الوضع:',
+            classicMode: 'الوضع الكلاسيكي',
+            endlessMode: 'الوضع اللانهائي',
+            timeAttackMode: 'هجوم الوقت',
+            tutorialTitle: 'كيفية اللعب',
+            tutorialControlsTitle: '🎮 التحكم',
+            tutorialControlsList: '<li><strong>مسطرة الفراغ / نقر / لمس:</strong> القفز</li><li><strong>الضغط المستمر:</strong> قفز متواصل (وضع متقدم)</li>',
+            tutorialObjectiveTitle: '🎯 الهدف',
+            tutorialObjectiveList: '<li>تجنب العوائق</li><li>اجمع العملات للتسوق</li><li>ابقَ حياً أطول وقت ممكن</li><li>اكسر رقمك القياسي!</li>',
+            tutorialModesTitle: '🌟 أوضاع اللعب',
+            tutorialModesList: '<li><strong>كلاسيكي:</strong> لعب تقليدي مع تصاعد الصعوبة</li><li><strong>لا نهائي:</strong> إثارة بلا حدود!</li><li><strong>هجوم الوقت:</strong> اجمع أكبر نقاط في 60 ثانية</li>',
+            tutorialTipsTitle: '💡 نصائح',
+            tutorialTipsList: '<li>وقّت قفزاتك بعناية</li><li>اجمع القوى الخاصة لقدرات إضافية</li><li>افتح الإنجازات للحصول على عملات إضافية</li><li>اشترِ الأسكنة والترقيات من المتجر</li>',
+            startPlaying: 'ابدأ اللعب!',
+            finalScore: 'النتيجة النهائية',
+            coinsEarned: 'العملات المكتسبة',
+            bestScore: 'أفضل نتيجة',
+            newRecord: 'رقم قياسي جديد!',
+            playAgain: 'العب مجدداً',
+            viewLeaderboard: 'عرض المتصدرين'
+        },
+        ru: {
+            gameTitle: 'НЕОНОВАЯ ТУМАННОСТЬ',
+            subtitle: 'Премиум издание',
+            play: 'КЛАССИКА',
+            endless: 'БЕСКОНЕЧНЫЙ РЕЖИМ',
+            timeAttack: 'АТАКА НА ВРЕМЯ',
+            settings: 'НАСТРОЙКИ',
+            shop: 'МАГАЗИН',
+            achievements: 'ДОСТИЖЕНИЯ',
+            leaderboard: 'ТАБЛИЦА ЛИДЕРОВ',
+            tutorial: 'КАК ИГРАТЬ',
+            score: 'Счёт',
+            level: 'Уровень',
+            coins: 'Монеты',
+            highScore: 'Рекорд',
+            gameOver: 'ИГРА ОКОНЧЕНА',
+            paused: 'ПАУЗА',
+            resume: 'ПРОДОЛЖИТЬ',
+            restart: 'ЗАНОВО',
+            mainMenu: 'ГЛАВНОЕ МЕНЮ',
+            loading: 'ИНИЦИАЛИЗАЦИЯ...',
+            langLabel: '🌍 Язык:',
+            volLabel: '🔊 Общая громкость:',
+            musicVolLabel: '🎵 Громкость музыки:',
+            sfxVolLabel: '🎺 Громкость эффектов:',
+            qualityLabel: '🎨 Качество графики:',
+            controlLabel: '🕹️ Управление:',
+            qualityLow: 'Низкое (лучше FPS)',
+            qualityMedium: 'Среднее',
+            qualityHigh: 'Высокое (лучше картинка)',
+            qualityUltra: 'Ультра (максимум)',
+            controlSpace: 'Пробел',
+            controlClick: 'Клик мыши',
+            controlTouch: 'Тач (мобильный)',
+            controlAll: 'Все',
+            resetProgress: 'СБРОСИТЬ ПРОГРЕСС',
+            saveClose: 'СОХРАНИТЬ И ЗАКРЫТЬ',
+            yourCoins: 'Ваши монеты',
+            back: 'НАЗАД',
+            unlocked: 'Открыто',
+            selectMode: 'Режим:',
+            classicMode: 'Классический',
+            endlessMode: 'Бесконечный',
+            timeAttackMode: 'Атака на время',
+            tutorialTitle: 'КАК ИГРАТЬ',
+            tutorialControlsTitle: '🎮 УПРАВЛЕНИЕ',
+            tutorialControlsList: '<li><strong>Пробел / Клик / Тач:</strong> Прыжок</li><li><strong>Удержание:</strong> Непрерывный прыжок</li>',
+            tutorialObjectiveTitle: '🎯 ЦЕЛЬ',
+            tutorialObjectiveList: '<li>Уклоняйтесь от препятствий</li><li>Собирайте монеты</li><li>Продержитесь как можно дольше</li><li>Побейте рекорд!</li>',
+            tutorialModesTitle: '🌟 РЕЖИМЫ',
+            tutorialModesList: '<li><strong>Классика:</strong> Нарастающая сложность</li><li><strong>Бесконечный:</strong> Без ограничений!</li><li><strong>Атака на время:</strong> Максимум очков за 60 сек</li>',
+            tutorialTipsTitle: '💡 СОВЕТЫ',
+            tutorialTipsList: '<li>Рассчитывайте прыжки</li><li>Собирайте бонусы</li><li>Открывайте достижения</li><li>Покупайте скины в магазине</li>',
+            startPlaying: 'НАЧАТЬ ИГРУ!',
+            finalScore: 'ИТОГОВЫЙ СЧЁТ',
+            coinsEarned: 'Монеты',
+            bestScore: 'Рекорд',
+            newRecord: 'НОВЫЙ РЕКОРД!',
+            playAgain: 'ИГРАТЬ СНОВА',
+            viewLeaderboard: 'ТАБЛИЦА ЛИДЕРОВ'
+        },
+        fr: {
+            gameTitle: 'NÉON NÉBULEUSE',
+            subtitle: 'Édition Premium',
+            play: 'JOUER CLASSIQUE',
+            endless: 'MODE INFINI',
+            timeAttack: 'ATTAQUE TEMPORELLE',
+            settings: 'PARAMÈTRES',
+            shop: 'BOUTIQUE',
+            achievements: 'SUCCÈS',
+            leaderboard: 'CLASSEMENT',
+            tutorial: 'COMMENT JOUER',
+            score: 'Score',
+            level: 'Niveau',
+            coins: 'Pièces',
+            highScore: 'Meilleur Score',
+            gameOver: 'PARTIE TERMINÉE',
+            paused: 'PAUSE',
+            resume: 'REPRENDRE',
+            restart: 'RECOMMENCER',
+            mainMenu: 'MENU PRINCIPAL',
+            loading: 'INITIALISATION...',
+            langLabel: '🌍 Langue:',
+            volLabel: '🔊 Volume Principal:',
+            musicVolLabel: '🎵 Volume Musique:',
+            sfxVolLabel: '🎺 Volume Effets:',
+            qualityLabel: '🎨 Qualité Graphique:',
+            controlLabel: '🕹️ Style de Contrôle:',
+            qualityLow: 'Bas (Meilleures Perf.)',
+            qualityMedium: 'Moyen',
+            qualityHigh: 'Élevé (Meilleurs Visuels)',
+            qualityUltra: 'Ultra (Meilleure Qualité)',
+            controlSpace: 'Barre Espace',
+            controlClick: 'Clic Souris',
+            controlTouch: 'Tactile (Mobile)',
+            controlAll: 'Tous les Contrôles',
+            resetProgress: 'RÉINITIALISER',
+            saveClose: 'SAUVEGARDER ET FERMER',
+            yourCoins: 'Vos Pièces',
+            back: 'RETOUR',
+            unlocked: 'Débloqué',
+            selectMode: 'Sélectionner Mode:',
+            classicMode: 'Mode Classique',
+            endlessMode: 'Mode Infini',
+            timeAttackMode: 'Attaque Temporelle',
+            tutorialTitle: 'COMMENT JOUER',
+            tutorialControlsTitle: '🎮 CONTRÔLES',
+            tutorialControlsList: '<li><strong>Espace / Clic / Tap:</strong> Sauter</li><li><strong>Maintien:</strong> Saut continu</li>',
+            tutorialObjectiveTitle: '🎯 OBJECTIF',
+            tutorialObjectiveList: '<li>Éviter les obstacles</li><li>Collecter des pièces</li><li>Survivre le plus longtemps possible</li><li>Battre votre record!</li>',
+            tutorialModesTitle: '🌟 MODES DE JEU',
+            tutorialModesList: '<li><strong>Classique:</strong> Difficulté croissante</li><li><strong>Infini:</strong> Action sans fin!</li><li><strong>Attaque Temps:</strong> Max points en 60s</li>',
+            tutorialTipsTitle: '💡 CONSEILS',
+            tutorialTipsList: '<li>Calculez vos sauts</li><li>Collectez les bonus</li><li>Débloquez les succès</li><li>Achetez des skins dans la boutique</li>',
+            startPlaying: 'COMMENCER!',
+            finalScore: 'SCORE FINAL',
+            coinsEarned: 'Pièces Gagnées',
+            bestScore: 'Meilleur Score',
+            newRecord: 'NOUVEAU RECORD!',
+            playAgain: 'REJOUER',
+            viewLeaderboard: 'VOIR CLASSEMENT'
+        },
+        de: {
+            gameTitle: 'NEON NEBEL',
+            subtitle: 'Premium Edition',
+            play: 'KLASSISCH SPIELEN',
+            endless: 'ENDLOS MODUS',
+            timeAttack: 'ZEITANGRIFF',
+            settings: 'EINSTELLUNGEN',
+            shop: 'LADEN',
+            achievements: 'ERFOLGE',
+            leaderboard: 'BESTENLISTE',
+            tutorial: 'WIE MAN SPIELT',
+            score: 'Punkte',
+            level: 'Level',
+            coins: 'Münzen',
+            highScore: 'Highscore',
+            gameOver: 'SPIEL VORBEI',
+            paused: 'PAUSE',
+            resume: 'FORTSETZEN',
+            restart: 'NEU STARTEN',
+            mainMenu: 'HAUPTMENÜ',
+            loading: 'INITIALISIERUNG...',
+            langLabel: '🌍 Sprache:',
+            volLabel: '🔊 Gesamtlautstärke:',
+            musicVolLabel: '🎵 Musiklautstärke:',
+            sfxVolLabel: '🎺 Effektlautstärke:',
+            qualityLabel: '🎨 Grafikqualität:',
+            controlLabel: '🕹️ Steuerung:',
+            qualityLow: 'Niedrig (Bessere Leistung)',
+            qualityMedium: 'Mittel',
+            qualityHigh: 'Hoch (Bessere Grafik)',
+            qualityUltra: 'Ultra (Beste Qualität)',
+            controlSpace: 'Leertaste',
+            controlClick: 'Mausklick',
+            controlTouch: 'Touch (Mobil)',
+            controlAll: 'Alle Steuerungen',
+            resetProgress: 'FORTSCHRITT ZURÜCKSETZEN',
+            saveClose: 'SPEICHERN & SCHLIESSEN',
+            yourCoins: 'Ihre Münzen',
+            back: 'ZURÜCK',
+            unlocked: 'Freigeschaltet',
+            selectMode: 'Modus wählen:',
+            classicMode: 'Klassischer Modus',
+            endlessMode: 'Endlosmodus',
+            timeAttackMode: 'Zeitangriff',
+            tutorialTitle: 'WIE MAN SPIELT',
+            tutorialControlsTitle: '🎮 STEUERUNG',
+            tutorialControlsList: '<li><strong>Leertaste / Klick / Tippen:</strong> Springen</li><li><strong>Gedrückt halten:</strong> Dauerspringen</li>',
+            tutorialObjectiveTitle: '🎯 ZIEL',
+            tutorialObjectiveList: '<li>Hindernisse ausweichen</li><li>Münzen sammeln</li><li>So lange wie möglich überleben</li><li>Highscore brechen!</li>',
+            tutorialModesTitle: '🌟 SPIELMODI',
+            tutorialModesList: '<li><strong>Klassisch:</strong> Steigende Schwierigkeit</li><li><strong>Endlos:</strong> Non-Stop Action!</li><li><strong>Zeitangriff:</strong> Max Punkte in 60 Sek</li>',
+            tutorialTipsTitle: '💡 TIPPS',
+            tutorialTipsList: '<li>Sprünge genau timen</li><li>Boni einsammeln</li><li>Erfolge freischalten</li><li>Skins im Shop kaufen</li>',
+            startPlaying: 'SPIELEN!',
+            finalScore: 'ENDERGEBNIS',
+            coinsEarned: 'Münzen verdient',
+            bestScore: 'Highscore',
+            newRecord: 'NEUER REKORD!',
+            playAgain: 'NOCHMAL SPIELEN',
+            viewLeaderboard: 'BESTENLISTE'
+        },
+        es: {
+            gameTitle: 'NEBULOSA NEÓN',
+            subtitle: 'Edición Premium',
+            play: 'JUGAR CLÁSICO',
+            endless: 'MODO INFINITO',
+            timeAttack: 'ATAQUE TEMPORAL',
+            settings: 'AJUSTES',
+            shop: 'TIENDA',
+            achievements: 'LOGROS',
+            leaderboard: 'TABLA DE LÍDERES',
+            tutorial: 'CÓMO JUGAR',
+            score: 'Puntuación',
+            level: 'Nivel',
+            coins: 'Monedas',
+            highScore: 'Mejor Puntuación',
+            gameOver: 'FIN DEL JUEGO',
+            paused: 'PAUSADO',
+            resume: 'CONTINUAR',
+            restart: 'REINICIAR',
+            mainMenu: 'MENÚ PRINCIPAL',
+            loading: 'INICIALIZANDO...',
+            langLabel: '🌍 Idioma:',
+            volLabel: '🔊 Volumen Principal:',
+            musicVolLabel: '🎵 Volumen Música:',
+            sfxVolLabel: '🎺 Volumen Efectos:',
+            qualityLabel: '🎨 Calidad Gráfica:',
+            controlLabel: '🕹️ Estilo de Control:',
+            qualityLow: 'Bajo (Mejor Rendimiento)',
+            qualityMedium: 'Medio',
+            qualityHigh: 'Alto (Mejores Gráficos)',
+            qualityUltra: 'Ultra (Mejor Calidad)',
+            controlSpace: 'Barra Espaciadora',
+            controlClick: 'Clic del Ratón',
+            controlTouch: 'Táctil (Móvil)',
+            controlAll: 'Todos los Controles',
+            resetProgress: 'REINICIAR PROGRESO',
+            saveClose: 'GUARDAR Y CERRAR',
+            yourCoins: 'Tus Monedas',
+            back: 'VOLVER',
+            unlocked: 'Desbloqueado',
+            selectMode: 'Seleccionar Modo:',
+            classicMode: 'Modo Clásico',
+            endlessMode: 'Modo Infinito',
+            timeAttackMode: 'Ataque Temporal',
+            tutorialTitle: 'CÓMO JUGAR',
+            tutorialControlsTitle: '🎮 CONTROLES',
+            tutorialControlsList: '<li><strong>Espacio / Clic / Tap:</strong> Saltar</li><li><strong>Mantener:</strong> Salto continuo</li>',
+            tutorialObjectiveTitle: '🎯 OBJETIVO',
+            tutorialObjectiveList: '<li>Esquivar obstáculos</li><li>Recoger monedas</li><li>Sobrevivir el mayor tiempo posible</li><li>¡Superar tu récord!</li>',
+            tutorialModesTitle: '🌟 MODOS DE JUEGO',
+            tutorialModesList: '<li><strong>Clásico:</strong> Dificultad creciente</li><li><strong>Infinito:</strong> ¡Acción sin fin!</li><li><strong>Ataque Tiempo:</strong> Máx puntos en 60s</li>',
+            tutorialTipsTitle: '💡 CONSEJOS',
+            tutorialTipsList: '<li>Calcula bien tus saltos</li><li>Recoge los potenciadores</li><li>Desbloquea logros</li><li>Compra skins en la tienda</li>',
+            startPlaying: '¡COMENZAR!',
+            finalScore: 'PUNTUACIÓN FINAL',
+            coinsEarned: 'Monedas Ganadas',
+            bestScore: 'Mejor Puntuación',
+            newRecord: '¡NUEVO RÉCORD!',
+            playAgain: 'JUGAR DE NUEVO',
+            viewLeaderboard: 'VER CLASIFICACIÓN'
+        },
+        zh: {
+            gameTitle: '霓虹星云',
+            subtitle: '高级版',
+            play: '经典模式',
+            endless: '无尽模式',
+            timeAttack: '限时挑战',
+            settings: '设置',
+            shop: '商店',
+            achievements: '成就',
+            leaderboard: '排行榜',
+            tutorial: '如何游玩',
+            score: '分数',
+            level: '关卡',
+            coins: '金币',
+            highScore: '最高分',
+            gameOver: '游戏结束',
+            paused: '已暂停',
+            resume: '继续',
+            restart: '重新开始',
+            mainMenu: '主菜单',
+            loading: '正在初始化...',
+            langLabel: '🌍 语言:',
+            volLabel: '🔊 主音量:',
+            musicVolLabel: '🎵 音乐音量:',
+            sfxVolLabel: '🎺 音效音量:',
+            qualityLabel: '🎨 画质:',
+            controlLabel: '🕹️ 控制方式:',
+            qualityLow: '低 (更流畅)',
+            qualityMedium: '中',
+            qualityHigh: '高 (更好画面)',
+            qualityUltra: '超高 (最佳画质)',
+            controlSpace: '空格键',
+            controlClick: '鼠标点击',
+            controlTouch: '触控 (手机)',
+            controlAll: '全部控制',
+            resetProgress: '重置进度',
+            saveClose: '保存并关闭',
+            yourCoins: '你的金币',
+            back: '返回',
+            unlocked: '已解锁',
+            selectMode: '选择模式:',
+            classicMode: '经典模式',
+            endlessMode: '无尽模式',
+            timeAttackMode: '限时挑战',
+            tutorialTitle: '如何游玩',
+            tutorialControlsTitle: '🎮 操作',
+            tutorialControlsList: '<li><strong>空格/点击/触摸:</strong> 跳跃</li><li><strong>长按:</strong> 连续跳跃</li>',
+            tutorialObjectiveTitle: '🎯 目标',
+            tutorialObjectiveList: '<li>躲避障碍物</li><li>收集金币</li><li>尽量生存更长时间</li><li>打破记录!</li>',
+            tutorialModesTitle: '🌟 游戏模式',
+            tutorialModesList: '<li><strong>经典:</strong> 难度递增</li><li><strong>无尽:</strong> 无限挑战!</li><li><strong>限时:</strong> 60秒内获最高分</li>',
+            tutorialTipsTitle: '💡 技巧',
+            tutorialTipsList: '<li>精准把握跳跃时机</li><li>收集道具获得特殊能力</li><li>解锁成就获得奖励金币</li><li>在商店购买皮肤和升级</li>',
+            startPlaying: '开始游戏!',
+            finalScore: '最终得分',
+            coinsEarned: '获得金币',
+            bestScore: '最高分',
+            newRecord: '新纪录!',
+            playAgain: '再玩一次',
+            viewLeaderboard: '查看排行榜'
+        },
+        it: {
+            gameTitle: 'NEBULOSA NEON',
+            subtitle: 'Edizione Premium',
+            play: 'GIOCA CLASSICO',
+            endless: 'MODALITÀ INFINITA',
+            timeAttack: 'ATTACCO A TEMPO',
+            settings: 'IMPOSTAZIONI',
+            shop: 'NEGOZIO',
+            achievements: 'OBIETTIVI',
+            leaderboard: 'CLASSIFICA',
+            tutorial: 'COME GIOCARE',
+            score: 'Punteggio',
+            level: 'Livello',
+            coins: 'Monete',
+            highScore: 'Punteggio Massimo',
+            gameOver: 'FINE DEL GIOCO',
+            paused: 'IN PAUSA',
+            resume: 'RIPRENDI',
+            restart: 'RICOMINCIA',
+            mainMenu: 'MENU PRINCIPALE',
+            loading: 'INIZIALIZZAZIONE...',
+            langLabel: '🌍 Lingua:',
+            volLabel: '🔊 Volume Principale:',
+            musicVolLabel: '🎵 Volume Musica:',
+            sfxVolLabel: '🎺 Volume Effetti:',
+            qualityLabel: '🎨 Qualità Grafica:',
+            controlLabel: '🕹️ Stile Controllo:',
+            qualityLow: 'Basso (Prestazioni Migliori)',
+            qualityMedium: 'Medio',
+            qualityHigh: 'Alto (Migliori Grafiche)',
+            qualityUltra: 'Ultra (Massima Qualità)',
+            controlSpace: 'Barra Spaziatrice',
+            controlClick: 'Clic del Mouse',
+            controlTouch: 'Touch (Mobile)',
+            controlAll: 'Tutti i Controlli',
+            resetProgress: 'AZZERA PROGRESSI',
+            saveClose: 'SALVA E CHIUDI',
+            yourCoins: 'Le Tue Monete',
+            back: 'INDIETRO',
+            unlocked: 'Sbloccato',
+            selectMode: 'Seleziona Modalità:',
+            classicMode: 'Modalità Classica',
+            endlessMode: 'Modalità Infinita',
+            timeAttackMode: 'Attacco a Tempo',
+            tutorialTitle: 'COME GIOCARE',
+            tutorialControlsTitle: '🎮 CONTROLLI',
+            tutorialControlsList: '<li><strong>Spazio / Clic / Tap:</strong> Saltare</li><li><strong>Tieni premuto:</strong> Salto continuo</li>',
+            tutorialObjectiveTitle: '🎯 OBIETTIVO',
+            tutorialObjectiveList: '<li>Evitare gli ostacoli</li><li>Raccogliere monete</li><li>Sopravvivere il più possibile</li><li>Battere il record!</li>',
+            tutorialModesTitle: '🌟 MODALITÀ DI GIOCO',
+            tutorialModesList: '<li><strong>Classico:</strong> Difficoltà crescente</li><li><strong>Infinito:</strong> Azione senza fine!</li><li><strong>Attacco Tempo:</strong> Max punti in 60s</li>',
+            tutorialTipsTitle: '💡 CONSIGLI',
+            tutorialTipsList: '<li>Calcola i tuoi salti</li><li>Raccogli i potenziamenti</li><li>Sblocca gli obiettivi</li><li>Acquista skin nel negozio</li>',
+            startPlaying: 'INIZIA A GIOCARE!',
+            finalScore: 'PUNTEGGIO FINALE',
+            coinsEarned: 'Monete Guadagnate',
+            bestScore: 'Miglior Punteggio',
+            newRecord: 'NUOVO RECORD!',
+            playAgain: 'GIOCA ANCORA',
+            viewLeaderboard: 'VEDI CLASSIFICA'
+        },
+        pt: {
+            gameTitle: 'NEBULOSA NEON',
+            subtitle: 'Edição Premium',
+            play: 'JOGAR CLÁSSICO',
+            endless: 'MODO INFINITO',
+            timeAttack: 'ATAQUE TEMPORAL',
+            settings: 'CONFIGURAÇÕES',
+            shop: 'LOJA',
+            achievements: 'CONQUISTAS',
+            leaderboard: 'PLACAR',
+            tutorial: 'COMO JOGAR',
+            score: 'Pontuação',
+            level: 'Nível',
+            coins: 'Moedas',
+            highScore: 'Melhor Pontuação',
+            gameOver: 'FIM DE JOGO',
+            paused: 'PAUSADO',
+            resume: 'CONTINUAR',
+            restart: 'REINICIAR',
+            mainMenu: 'MENU PRINCIPAL',
+            loading: 'INICIALIZANDO...',
+            langLabel: '🌍 Idioma:',
+            volLabel: '🔊 Volume Principal:',
+            musicVolLabel: '🎵 Volume Música:',
+            sfxVolLabel: '🎺 Volume Efeitos:',
+            qualityLabel: '🎨 Qualidade Gráfica:',
+            controlLabel: '🕹️ Estilo de Controlo:',
+            qualityLow: 'Baixo (Melhor Desempenho)',
+            qualityMedium: 'Médio',
+            qualityHigh: 'Alto (Melhores Gráficos)',
+            qualityUltra: 'Ultra (Melhor Qualidade)',
+            controlSpace: 'Barra de Espaço',
+            controlClick: 'Clique do Rato',
+            controlTouch: 'Toque (Mobile)',
+            controlAll: 'Todos os Controlos',
+            resetProgress: 'REINICIAR PROGRESSO',
+            saveClose: 'GUARDAR E FECHAR',
+            yourCoins: 'As Suas Moedas',
+            back: 'VOLTAR',
+            unlocked: 'Desbloqueado',
+            selectMode: 'Selecionar Modo:',
+            classicMode: 'Modo Clássico',
+            endlessMode: 'Modo Infinito',
+            timeAttackMode: 'Ataque Temporal',
+            tutorialTitle: 'COMO JOGAR',
+            tutorialControlsTitle: '🎮 CONTROLOS',
+            tutorialControlsList: '<li><strong>Espaço / Clique / Tap:</strong> Saltar</li><li><strong>Manter pressionado:</strong> Salto contínuo</li>',
+            tutorialObjectiveTitle: '🎯 OBJETIVO',
+            tutorialObjectiveList: '<li>Desviar dos obstáculos</li><li>Recolher moedas</li><li>Sobreviver o máximo possível</li><li>Bater o seu recorde!</li>',
+            tutorialModesTitle: '🌟 MODOS DE JOGO',
+            tutorialModesList: '<li><strong>Clássico:</strong> Dificuldade crescente</li><li><strong>Infinito:</strong> Ação sem fim!</li><li><strong>Ataque Tempo:</strong> Máx pontos em 60s</li>',
+            tutorialTipsTitle: '💡 DICAS',
+            tutorialTipsList: '<li>Calcule os seus saltos</li><li>Recolha potenciadores</li><li>Desbloqueie conquistas</li><li>Compre skins na loja</li>',
+            startPlaying: 'COMEÇAR A JOGAR!',
+            finalScore: 'PONTUAÇÃO FINAL',
+            coinsEarned: 'Moedas Ganhas',
+            bestScore: 'Melhor Pontuação',
+            newRecord: 'NOVO RECORDE!',
+            playAgain: 'JOGAR NOVAMENTE',
+            viewLeaderboard: 'VER PLACAR'
+        },
+        ja: {
+            gameTitle: 'ネオン星雲',
+            subtitle: 'プレミアム版',
+            play: 'クラシックプレイ',
+            endless: 'エンドレスモード',
+            timeAttack: 'タイムアタック',
+            settings: '設定',
+            shop: 'ショップ',
+            achievements: '実績',
+            leaderboard: 'ランキング',
+            tutorial: '遊び方',
+            score: 'スコア',
+            level: 'レベル',
+            coins: 'コイン',
+            highScore: 'ハイスコア',
+            gameOver: 'ゲームオーバー',
+            paused: '一時停止',
+            resume: '再開',
+            restart: 'やり直す',
+            mainMenu: 'メインメニュー',
+            loading: '初期化中...',
+            langLabel: '🌍 言語:',
+            volLabel: '🔊 マスター音量:',
+            musicVolLabel: '🎵 音楽音量:',
+            sfxVolLabel: '🎺 効果音音量:',
+            qualityLabel: '🎨 グラフィック品質:',
+            controlLabel: '🕹️ 操作スタイル:',
+            qualityLow: '低 (パフォーマンス優先)',
+            qualityMedium: '中',
+            qualityHigh: '高 (ビジュアル優先)',
+            qualityUltra: 'ウルトラ (最高品質)',
+            controlSpace: 'スペースキー',
+            controlClick: 'マウスクリック',
+            controlTouch: 'タッチ (モバイル)',
+            controlAll: 'すべての操作',
+            resetProgress: '進行状況リセット',
+            saveClose: '保存して閉じる',
+            yourCoins: '所持コイン',
+            back: '戻る',
+            unlocked: '解除済み',
+            selectMode: 'モード選択:',
+            classicMode: 'クラシックモード',
+            endlessMode: 'エンドレスモード',
+            timeAttackMode: 'タイムアタック',
+            tutorialTitle: '遊び方',
+            tutorialControlsTitle: '🎮 操作方法',
+            tutorialControlsList: '<li><strong>スペース / クリック / タップ:</strong> ジャンプ</li><li><strong>長押し:</strong> 連続ジャンプ</li>',
+            tutorialObjectiveTitle: '🎯 目標',
+            tutorialObjectiveList: '<li>障害物を避ける</li><li>コインを集める</li><li>できるだけ長く生き残る</li><li>ハイスコアを更新!</li>',
+            tutorialModesTitle: '🌟 ゲームモード',
+            tutorialModesList: '<li><strong>クラシック:</strong> 難易度が上がる</li><li><strong>エンドレス:</strong> 止まらないアクション!</li><li><strong>タイムアタック:</strong> 60秒で最高得点</li>',
+            tutorialTipsTitle: '💡 ヒント',
+            tutorialTipsList: '<li>ジャンプのタイミングを計る</li><li>パワーアップを集める</li><li>実績を解除してボーナスコイン</li><li>ショップでスキンを購入</li>',
+            startPlaying: 'ゲームスタート!',
+            finalScore: '最終スコア',
+            coinsEarned: '獲得コイン',
+            bestScore: 'ベストスコア',
+            newRecord: '新記録!',
+            playAgain: 'もう一度プレイ',
+            viewLeaderboard: 'ランキングを見る'
+        },
+        ko: {
+            gameTitle: '네온 성운',
+            subtitle: '프리미엄 에디션',
+            play: '클래식 플레이',
+            endless: '무한 모드',
+            timeAttack: '타임 어택',
+            settings: '설정',
+            shop: '상점',
+            achievements: '업적',
+            leaderboard: '리더보드',
+            tutorial: '플레이 방법',
+            score: '점수',
+            level: '레벨',
+            coins: '코인',
+            highScore: '최고 점수',
+            gameOver: '게임 오버',
+            paused: '일시정지',
+            resume: '계속하기',
+            restart: '다시 시작',
+            mainMenu: '메인 메뉴',
+            loading: '초기화 중...',
+            langLabel: '🌍 언어:',
+            volLabel: '🔊 마스터 볼륨:',
+            musicVolLabel: '🎵 음악 볼륨:',
+            sfxVolLabel: '🎺 효과음 볼륨:',
+            qualityLabel: '🎨 그래픽 품질:',
+            controlLabel: '🕹️ 조작 방식:',
+            qualityLow: '낮음 (성능 우선)',
+            qualityMedium: '보통',
+            qualityHigh: '높음 (비주얼 우선)',
+            qualityUltra: '울트라 (최고 품질)',
+            controlSpace: '스페이스바',
+            controlClick: '마우스 클릭',
+            controlTouch: '터치 (모바일)',
+            controlAll: '모든 조작',
+            resetProgress: '진행상황 초기화',
+            saveClose: '저장 및 닫기',
+            yourCoins: '보유 코인',
+            back: '뒤로',
+            unlocked: '해제됨',
+            selectMode: '모드 선택:',
+            classicMode: '클래식 모드',
+            endlessMode: '무한 모드',
+            timeAttackMode: '타임 어택',
+            tutorialTitle: '플레이 방법',
+            tutorialControlsTitle: '🎮 조작법',
+            tutorialControlsList: '<li><strong>스페이스 / 클릭 / 탭:</strong> 점프</li><li><strong>길게 누르기:</strong> 연속 점프</li>',
+            tutorialObjectiveTitle: '🎯 목표',
+            tutorialObjectiveList: '<li>장애물 피하기</li><li>코인 수집</li><li>최대한 오래 생존</li><li>최고 점수 갱신!</li>',
+            tutorialModesTitle: '🌟 게임 모드',
+            tutorialModesList: '<li><strong>클래식:</strong> 난이도 증가</li><li><strong>무한:</strong> 끝없는 액션!</li><li><strong>타임 어택:</strong> 60초 내 최대 점수</li>',
+            tutorialTipsTitle: '💡 팁',
+            tutorialTipsList: '<li>점프 타이밍 조절</li><li>파워업 수집</li><li>업적 해제로 보너스 코인</li><li>상점에서 스킨 구매</li>',
+            startPlaying: '게임 시작!',
+            finalScore: '최종 점수',
+            coinsEarned: '획득 코인',
+            bestScore: '최고 점수',
+            newRecord: '신기록!',
+            playAgain: '다시 플레이',
+            viewLeaderboard: '리더보드 보기'
+        }
+    },
+    
+    setLanguage(lang) {
+        this.currentLang = lang;
+        document.documentElement.lang = lang;
+        document.documentElement.dir = (lang === 'ar') ? 'rtl' : 'ltr';
+        document.getElementById('langSelect').value = lang;
+        
+        var t = this.translations[lang] || this.translations.en;
+        var en = this.translations.en; // fallback
+
+        function setText(id, text) {
+            var el = document.getElementById(id);
+            if (el) el.textContent = text;
+        }
+        function setHTML(id, html) {
+            var el = document.getElementById(id);
+            if (el) el.innerHTML = html;
+        }
+
+        // ── Loading screen ──
+        setText('loadingText', t.loading || en.loading);
+
+        // ── Start / Main menu ──
+        setText('gameTitle', t.gameTitle);
+        setText('gameSubtitle', t.subtitle);
+        setText('playBtn',         '🎮 ' + (t.play         || en.play));
+        setText('endlessBtn',      '♾️ ' + (t.endless      || en.endless));
+        setText('timeAttackBtn',   '⏱️ ' + (t.timeAttack   || en.timeAttack));
+        setText('settingsBtn',     '⚙️ ' + (t.settings     || en.settings));
+        setText('shopBtn',         '🛒 ' + (t.shop         || en.shop));
+        setText('achievementsBtn', '🏆 ' + (t.achievements || en.achievements));
+        setText('leaderboardBtn',  '📊 ' + (t.leaderboard  || en.leaderboard));
+        setText('tutorialBtn',     '❓ ' + (t.tutorial     || en.tutorial));
+
+        // ── HUD labels ──
+        setText('hudScoreLabel',     t.score     || en.score);
+        setText('hudLevelLabel',     t.level     || en.level);
+        setText('hudCoinsLabel',     t.coins     || en.coins);
+        setText('hudHighScoreLabel', t.highScore || en.highScore);
+
+        // ── Settings panel ──
+        setText('settingsTitle',  '⚙️ ' + (t.settings      || en.settings));
+        setText('langLabel',      t.langLabel      || en.langLabel);
+        setHTML('volLabel',      (t.volLabel      || en.volLabel)      + ' <span id="volValue">'      + (document.getElementById('volValue')      ? document.getElementById('volValue').textContent      : '50%') + '</span>');
+        setHTML('musicVolLabel', (t.musicVolLabel || en.musicVolLabel) + ' <span id="musicVolValue">' + (document.getElementById('musicVolValue') ? document.getElementById('musicVolValue').textContent : '70%') + '</span>');
+        setHTML('sfxVolLabel',   (t.sfxVolLabel   || en.sfxVolLabel)   + ' <span id="sfxVolValue">'   + (document.getElementById('sfxVolValue')   ? document.getElementById('sfxVolValue').textContent   : '80%') + '</span>');
+        setText('qualityLabel',   t.qualityLabel   || en.qualityLabel);
+        setText('controlLabel',   t.controlLabel   || en.controlLabel);
+        setText('qualityLow',     t.qualityLow     || en.qualityLow);
+        setText('qualityMedium',  t.qualityMedium  || en.qualityMedium);
+        setText('qualityHigh',    t.qualityHigh    || en.qualityHigh);
+        setText('qualityUltra',   t.qualityUltra   || en.qualityUltra);
+        setText('controlSpace',   t.controlSpace   || en.controlSpace);
+        setText('controlClick',   t.controlClick   || en.controlClick);
+        setText('controlTouch',   t.controlTouch   || en.controlTouch);
+        setText('controlAll',     t.controlAll     || en.controlAll);
+        setText('resetBtn',       '🔄 ' + (t.resetProgress || en.resetProgress));
+        setText('saveCloseBtn',   '✅ ' + (t.saveClose     || en.saveClose));
+
+        // ── Shop panel ──
+        setText('shopTitle',      '🛒 ' + (t.shop      || en.shop));
+        setText('yourCoinsLabel', t.yourCoins || en.yourCoins);
+        setText('shopBackBtn',    '⬅️ ' + (t.back || en.back));
+
+        // ── Achievements panel ──
+        setText('achievementsTitle',  '🏆 ' + (t.achievements || en.achievements));
+        setText('unlockedLabel',       t.unlocked || en.unlocked);
+        setText('achievementsBackBtn', '⬅️ ' + (t.back || en.back));
+
+        // ── Leaderboard panel ──
+        setText('leaderboardTitle',   '📊 ' + (t.leaderboard   || en.leaderboard));
+        setText('selectModeLabel',     t.selectMode    || en.selectMode);
+        setText('lbClassic',           t.classicMode   || en.classicMode);
+        setText('lbEndless',           t.endlessMode   || en.endlessMode);
+        setText('lbTimeAttack',        t.timeAttackMode || en.timeAttackMode);
+        setText('leaderboardBackBtn',  '⬅️ ' + (t.back || en.back));
+
+        // ── Tutorial panel ──
+        setText('tutorialTitle',         '❓ ' + (t.tutorialTitle      || en.tutorialTitle));
+        setText('tutorialControlsTitle', t.tutorialControlsTitle  || en.tutorialControlsTitle);
+        setText('tutorialObjectiveTitle',t.tutorialObjectiveTitle || en.tutorialObjectiveTitle);
+        setText('tutorialModesTitle',    t.tutorialModesTitle     || en.tutorialModesTitle);
+        setText('tutorialTipsTitle',     t.tutorialTipsTitle      || en.tutorialTipsTitle);
+        setHTML('tutorialControlsList',  t.tutorialControlsList   || en.tutorialControlsList);
+        setHTML('tutorialObjectiveList', t.tutorialObjectiveList  || en.tutorialObjectiveList);
+        setHTML('tutorialModesList',     t.tutorialModesList      || en.tutorialModesList);
+        setHTML('tutorialTipsList',      t.tutorialTipsList       || en.tutorialTipsList);
+        setText('startPlayingBtn',       '🚀 ' + (t.startPlaying || en.startPlaying));
+        setText('tutorialBackBtn',       '⬅️ ' + (t.back || en.back));
+
+        // ── Game Over panel ──
+        setText('gameOverTitle',     '💀 ' + (t.gameOver      || en.gameOver));
+        setText('finalScoreLabel',    t.finalScore    || en.finalScore);
+        setText('coinsEarnedLabel',   t.coinsEarned   || en.coinsEarned);
+        setText('bestScoreLabel',     t.bestScore     || en.bestScore);
+        setText('newRecordText',      t.newRecord     || en.newRecord);
+        setText('playAgainBtn',       '🔄 ' + (t.playAgain        || en.playAgain));
+        setText('viewLeaderboardBtn', '📊 ' + (t.viewLeaderboard  || en.viewLeaderboard));
+        setText('gameOverMenuBtn',    '🏠 ' + (t.mainMenu         || en.mainMenu));
+
+        // ── Pause panel ──
+        setText('pauseTitle',    '⏸️ ' + (t.paused   || en.paused));
+        setText('resumeBtn',     '▶️ ' + (t.resume   || en.resume));
+        setText('restartBtn',    '🔄 ' + (t.restart  || en.restart));
+        setText('pauseMenuBtn',  '🏠 ' + (t.mainMenu || en.mainMenu));
+
+        SaveSystem.saveSetting('language', lang);
+        UIManager.showNotification('Language: ' + lang.toUpperCase(), 'success');
+    },
+    
+    t(key) {
+        const t = this.translations[this.currentLang] || this.translations.en;
+        return t[key] || key;
+    }
+};
+
+/* ========================================
+   ADVANCED AUDIO ENGINE
+   Web Audio API Implementation
+======================================== */
+
+const AudioEngine = {
+    context: null,
+    masterGain: null,
+    musicGain: null,
+    sfxGain: null,
+    
+    // Audio State
+    initialized: false,
+    muted: false,
+    
+    // Volumes (0-1)
+    masterVolume: 0.5,
+    musicVolume: 0.7,
+    sfxVolume: 0.8,
+    
+    // Background Music System
+    backgroundMusic: null,
+    musicTracks: [],
+    currentTrack: 0,
+    
+    init() {
+        if (this.initialized) return;
+        
+        try {
+            this.context = new (window.AudioContext || window.webkitAudioContext)();
+            
+            // Create gain nodes for mixing
+            this.masterGain = this.context.createGain();
+            this.musicGain = this.context.createGain();
+            this.sfxGain = this.context.createGain();
+            
+            // Connect gain nodes
+            this.musicGain.connect(this.masterGain);
+            this.sfxGain.connect(this.masterGain);
+            this.masterGain.connect(this.context.destination);
+            
+            // Set initial volumes
+            this.masterGain.gain.value = this.masterVolume;
+            this.musicGain.gain.value = this.musicVolume;
+            this.sfxGain.gain.value = this.sfxVolume;
+            
+            this.initialized = true;
+            console.log('AudioEngine initialized successfully');
+        } catch (e) {
+            console.error('AudioEngine initialization failed:', e);
+        }
+    },
+    
+    resume() {
+        if (this.context && this.context.state === 'suspended') {
+            this.context.resume();
+        }
+    },
+    
+    setMasterVolume(value) {
+        this.masterVolume = value / 100;
+        if (this.masterGain) {
+            this.masterGain.gain.value = this.masterVolume;
+        }
+        document.getElementById('volValue').textContent = value + '%';
+        SaveSystem.saveSetting('masterVolume', value);
+    },
+    
+    setMusicVolume(value) {
+        this.musicVolume = value / 100;
+        if (this.musicGain) {
+            this.musicGain.gain.value = this.musicVolume;
+        }
+        document.getElementById('musicVolValue').textContent = value + '%';
+        SaveSystem.saveSetting('musicVolume', value);
+    },
+    
+    setSFXVolume(value) {
+        this.sfxVolume = value / 100;
+        if (this.sfxGain) {
+            this.sfxGain.gain.value = this.sfxVolume;
+        }
+        document.getElementById('sfxVolValue').textContent = value + '%';
+        SaveSystem.saveSetting('sfxVolume', value);
+    },
+    
+    // Synthesized Sound Effects
+    playTone(frequency, type = 'sine', duration = 0.1, gainValue = 0.3) {
+        if (!this.initialized) this.init();
+        this.resume();
+        
+        const oscillator = this.context.createOscillator();
+        const gainNode = this.context.createGain();
+        
+        oscillator.type = type;
+        oscillator.frequency.setValueAtTime(frequency, this.context.currentTime);
+        
+        gainNode.gain.setValueAtTime(gainValue, this.context.currentTime);
+        gainNode.gain.exponentialRampToValueAtTime(0.001, this.context.currentTime + duration);
+        
+        oscillator.connect(gainNode);
+        gainNode.connect(this.sfxGain);
+        
+        oscillator.start(this.context.currentTime);
+        oscillator.stop(this.context.currentTime + duration);
+    },
+    
+    // Pre-defined sound effects
+    playJump() {
+        this.playTone(440, 'triangle', 0.15, 0.2);
+        setTimeout(() => this.playTone(660, 'triangle', 0.1, 0.15), 50);
+    },
+    
+    playCollision() {
+        this.playTone(110, 'sawtooth', 0.3, 0.25);
+    },
+    
+    playCoinCollect() {
+        this.playTone(800, 'square', 0.1, 0.2);
+        setTimeout(() => this.playTone(1200, 'square', 0.1, 0.15), 80);
+    },
+    
+    playPowerUp() {
+        for (let i = 0; i < 5; i++) {
+            setTimeout(() => {
+                this.playTone(400 + i * 200, 'sine', 0.08, 0.15);
+            }, i * 50);
+        }
+    },
+    
+    playLevelUp() {
+        const notes = [523, 587, 659, 784, 880];
+        notes.forEach((freq, i) => {
+            setTimeout(() => {
+                this.playTone(freq, 'triangle', 0.2, 0.2);
+            }, i * 100);
+        });
+    },
+    
+    playGameOver() {
+        this.playTone(440, 'sawtooth', 0.2, 0.3);
+        setTimeout(() => this.playTone(330, 'sawtooth', 0.2, 0.3), 200);
+        setTimeout(() => this.playTone(220, 'sawtooth', 0.5, 0.3), 400);
+    },
+    
+    playClick() {
+        this.playTone(1000, 'square', 0.05, 0.1);
+    },
+    
+    playUnlock() {
+        this.playTone(1000, 'sine', 0.1, 0.2);
+        setTimeout(() => this.playTone(1500, 'sine', 0.15, 0.2), 100);
+    },
+    
+    // Background music (procedural)
+    startBackgroundMusic() {
+        if (!this.initialized) this.init();
+        this.resume();
+        
+        // Simple ambient music loop
+        const playAmbient = () => {
+            if (!GameState.isPlaying) return;
+            
+            const notes = [261.63, 329.63, 392.00, 523.25]; // C, E, G, C
+            const randomNote = notes[Math.floor(Math.random() * notes.length)];
+            
+            this.playTone(randomNote, 'sine', 2, 0.05);
+            
+            setTimeout(playAmbient, 2000 + Math.random() * 2000);
+        };
+        
+        playAmbient();
+    },
+    
+    stopBackgroundMusic() {
+        // Stop any ongoing music
+    }
+};
+
+/* ========================================
+   TOUCH SCROLLING SYSTEM
+   Custom touch-to-scroll with momentum/inertia
+======================================== */
+
+const TouchScrolling = {
+    // Touch state tracking - global for any overlay
+    touchState: {
+        startY: 0,
+        currentY: 0,
+        lastY: 0,
+        velocity: 0,
+        isTracking: false,
+        startTime: 0,
+        lastTime: 0,
+        targetElement: null
+    },
+    
+    // Configuration
+    friction: 0.92,        // Momentum deceleration (lower = stops faster)
+    minVelocity: 0.3,      // Minimum velocity to continue momentum
+    tapThreshold: 15,      // Max pixels to consider as tap (not swipe)
+    momentumAnimId: null,  // Animation frame for momentum
+    isEnabled: true,      // Enable/disable scrolling
+    
+    // All overlay panels that should support scrolling
+    scrollablePanels: [
+        'settingsPanel',
+        'shopPanel', 
+        'achievementsPanel', 
+        'leaderboardPanel',
+        'tutorialPanel',
+        'gameOverPanel',
+        'pausePanel'
+    ],
+    
+    init() {
+        // Add global touch listeners to document for swipe anywhere scrolling
+        document.addEventListener('touchstart', (e) => this.handleTouchStart(e), { passive: false });
+        document.addEventListener('touchmove', (e) => this.handleTouchMove(e), { passive: false });
+        document.addEventListener('touchend', (e) => this.handleTouchEnd(e), { passive: false });
+        document.addEventListener('touchcancel', (e) => this.handleTouchEnd(e), { passive: false });
+        
+        // Add mouse wheel support for desktop
+        document.addEventListener('wheel', (e) => this.handleWheel(e), { passive: false });
+        
+        console.log('TouchScrolling initialized - Global swipe scrolling enabled');
+    },
+    
+    // Check if touch is on a scrollable panel
+    getActivePanel() {
+        for (let panelId of this.scrollablePanels) {
+            const panel = document.getElementById(panelId);
+            if (panel && !panel.classList.contains('hidden')) {
+                return panel;
+            }
+        }
+        return null;
+    },
+    
+    // Get the scrollable content element within a panel
+    getScrollElement(panel) {
+        if (!panel) return null;
+        // Try to find the scrollable panel inside
+        return panel.querySelector('.panel') || panel;
+    },
+    
+    handleTouchStart(e) {
+        // Only handle single touch
+        if (e.touches.length !== 1) return;
+        
+        // Check if an overlay panel is visible
+        const panel = this.getActivePanel();
+        if (!panel) return;
+        
+        const scrollElement = this.getScrollElement(panel);
+        if (!scrollElement) return;
+        
+        const touch = e.touches[0];
+        
+        // Record start position
+        this.touchState.startY = touch.clientY;
+        this.touchState.currentY = touch.clientY;
+        this.touchState.lastY = touch.clientY;
+        this.touchState.velocity = 0;
+        this.touchState.isTracking = true;
+        this.touchState.startTime = Date.now();
+        this.touchState.lastTime = Date.now();
+        this.touchState.targetElement = scrollElement;
+        
+        // Cancel any ongoing momentum animation
+        if (this.momentumAnimId) {
+            cancelAnimationFrame(this.momentumAnimId);
+            this.momentumAnimId = null;
+        }
+        
+        e.preventDefault();
+    },
+    
+    handleTouchMove(e) {
+        if (!this.touchState.isTracking || e.touches.length !== 1) return;
+        if (!this.touchState.targetElement) return;
+        
+        const touch = e.touches[0];
+        const deltaY = touch.clientY - this.touchState.lastY;
+        const currentTime = Date.now();
+        
+        // Calculate velocity with time-based smoothing
+        const timeDelta = currentTime - this.touchState.lastTime;
+        if (timeDelta > 0) {
+            // Smooth velocity calculation
+            this.touchState.velocity = this.touchState.velocity * 0.5 + deltaY * 0.5;
+        }
+        
+        this.touchState.lastY = touch.clientY;
+        this.touchState.currentY = touch.clientY;
+        this.touchState.lastTime = currentTime;
+        
+        // Scroll the content
+        this.touchState.targetElement.scrollTop -= deltaY;
+        
+        e.preventDefault();
+    },
+    
+    handleTouchEnd(e) {
+        if (!this.touchState.isTracking) return;
+        
+        const totalDistance = Math.abs(this.touchState.currentY - this.touchState.startY);
+        const totalTime = Date.now() - this.touchState.startTime;
+        
+        // Check if this is a tap (not a swipe) - allow button clicks
+        if (totalDistance < this.tapThreshold && totalTime < 300) {
+            this.touchState.isTracking = false;
+            this.touchState.targetElement = null;
+            // Let the click pass through to buttons
+            return;
+        }
+        
+        // Start momentum/inertia animation
+        this.touchState.isTracking = false;
+        
+        // Apply momentum with velocity clamping
+        const velocity = Math.max(-50, Math.min(50, this.touchState.velocity));
+        
+        // Only apply momentum if velocity is significant
+        if (Math.abs(velocity) > this.minVelocity) {
+            this.applyMomentum(velocity);
+        } else {
+            this.touchState.targetElement = null;
+        }
+        
+        e.preventDefault();
+    },
+    
+    applyMomentum(initialVelocity) {
+        const scrollElement = this.touchState.targetElement;
+        if (!scrollElement) return;
+        
+        let velocity = initialVelocity;
+        
+        const animate = () => {
+            if (Math.abs(velocity) < this.minVelocity || !this.touchState.targetElement) {
+                // Stop animation when velocity is too low
+                this.momentumAnimId = null;
+                this.touchState.targetElement = null;
+                return;
+            }
+            
+            // Apply velocity with friction
+            velocity *= this.friction;
+            scrollElement.scrollTop -= velocity;
+            
+            // Continue animation
+            this.momentumAnimId = requestAnimationFrame(animate);
+        };
+        
+        this.momentumAnimId = requestAnimationFrame(animate);
+    },
+    
+    handleWheel(e) {
+        // Check if an overlay panel is visible
+        const panel = this.getActivePanel();
+        if (!panel) return;
+        
+        const scrollElement = this.getScrollElement(panel);
+        if (!scrollElement) return;
+        
+        // Smooth scroll on wheel with momentum
+        const delta = e.deltaY;
+        scrollElement.scrollTop += delta;
+        
+        e.preventDefault();
+    },
+    
+    // Enable/disable scrolling
+    enable() {
+        this.isEnabled = true;
+    },
+    
+    disable() {
+        this.isEnabled = false;
+        if (this.momentumAnimId) {
+            cancelAnimationFrame(this.momentumAnimId);
+            this.momentumAnimId = null;
+        }
+    },
+    
+    // Method to add a panel dynamically
+    addPanel(panelId) {
+        if (!this.scrollablePanels.includes(panelId)) {
+            this.scrollablePanels.push(panelId);
+        }
+    }
+};
+
+/* ========================================
+   INPUT MANAGER
+   Handles Keyboard, Mouse, Touch Input
+======================================== */
+
+const InputManager = {
+    keys: {},
+    mouse: { x: 0, y: 0, clicked: false },
+    touch: { x: 0, y: 0, active: false },
+    controlStyle: 'all',
+    
+    init() {
+        // Keyboard
+        window.addEventListener('keydown', function(e) {
+            var code = e.code || e.key;
+            InputManager.keys[code] = true;
+            
+            if ((code === 'Space' || code === ' ') && GameState.isPlaying) {
+                e.preventDefault();
+                InputManager.handleJump();
+            }
+            
+            if ((code === 'Escape' || code === 'Esc') && GameState.isPlaying) {
+                GameController.pauseGame();
+            }
+        });
+        
+        window.addEventListener('keyup', function(e) {
+            var code = e.code || e.key;
+            InputManager.keys[code] = false;
+        });
+        
+        // Mouse
+        EngineConfig.canvas.addEventListener('mousedown', (e) => {
+            this.mouse.clicked = true;
+            this.mouse.x = e.clientX;
+            this.mouse.y = e.clientY;
+            
+            if (GameState.isPlaying) {
+                this.handleJump();
+            }
+        });
+        
+        window.addEventListener('mouseup', () => {
+            this.mouse.clicked = false;
+        });
+        
+        // Touch
+        EngineConfig.canvas.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            this.touch.active = true;
+            this.touch.x = e.touches[0].clientX;
+            this.touch.y = e.touches[0].clientY;
+            
+            if (GameState.isPlaying) {
+                this.handleJump();
+            }
+        });
+        
+        EngineConfig.canvas.addEventListener('touchend', () => {
+            this.touch.active = false;
+        });
+        
+        console.log('InputManager initialized');
+    },
+    
+    handleJump() {
+        if (this.controlStyle === 'all' || 
+            (this.controlStyle === 'space' && this.keys['Space']) ||
+            (this.controlStyle === 'click' && this.mouse.clicked) ||
+            (this.controlStyle === 'touch' && this.touch.active)) {
+            
+            Player.jump();
+        }
+    },
+    
+    setControlStyle(style) {
+        this.controlStyle = style;
+        SaveSystem.saveSetting('controlStyle', style);
+    }
+};
+
+/* ========================================
+   GAME STATE MANAGERاقصي 
+======================================== */
+
+const GameState = {
+    // Game Status
+    isPlaying: false,
+    isPaused: false,
+    gameMode: 'classic', // classic, endless, timeattack
+    
+    // Scores & Stats
+    score: 0,
+    coins: 0,
+    level: 1,
+    highScore: 0,
+    
+    // Gameplay - Progressive Difficulty
+    gameSpeed: 4,
+    baseSpeed: 4,
+    maxSpeed: 18,
+    minSpawnInterval: 25,
+    obstacleSpawnTimer: 0,
+    obstacleSpawnInterval: 120,
+    difficultyMultiplier: 1,
+    difficultyIncreaseRate: 0.0005, // Reduced by half for balanced progression
+
+    // Gravity System - Progressive Difficulty
+    baseGravity: 0.7,
+    maxGravity: 1.5, // Cap to prevent game from becoming impossible
+    gravityIncreaseRate: 0.0009, // Reduced by half for balanced progression
+    
+    // Time Attack
+    timeRemaining: 60,
+    timeAttackTimer: 0,
+    
+    // Difficulty
+    difficultyLevel: 1,
+    nextLevelScore: 500,
+    
+    reset() {
+        this.score = 0;
+        this.coins = 0;
+        this.level = 1;
+        this.gameSpeed = this.baseSpeed;
+        this.obstacleSpawnTimer = 0;
+        this.difficultyLevel = 1;
+        this.difficultyMultiplier = 1;
+        this.nextLevelScore = 500;
+        
+        if (this.gameMode === 'timeattack') {
+            this.timeRemaining = 60;
+            this.timeAttackTimer = 0;
+        }
+    },
+    
+    addScore(points) {
+        this.score += points;
+        
+        // Level up check
+        if (this.score >= this.nextLevelScore) {
+            this.levelUp();
+        }
+        
+        // Update HUD
+        UIManager.updateHUD();
+    },
+    
+    addCoins(amount) {
+        this.coins += amount;
+        SaveSystem.addCoins(amount);
+        UIManager.updateHUD();
+    },
+    
+    levelUp() {
+        this.level++;
+        this.difficultyLevel++;
+        this.nextLevelScore += 500 * this.level;
+        
+        // Increase game speed
+        if (this.gameSpeed < this.maxSpeed) {
+            this.gameSpeed += 0.5;
+        }
+        
+        // Increase spawn rate
+        if (this.obstacleSpawnInterval > 60) {
+            this.obstacleSpawnInterval -= 5;
+        }
+        
+        AudioEngine.playLevelUp();
+        UIManager.showNotification(`🎉 LEVEL ${this.level}!`, 'success');
+        AchievementSystem.checkAchievement('level', this.level);
+        
+        // Particle explosion
+        ParticleSystem.createLevelUpExplosion();
+    }
+};
+
+/* ========================================
+   SAVE SYSTEM
+   LocalStorage Management
+======================================== */
+
+const SaveSystem = {
+    STORAGE_KEY: 'neonNebula_save',
+    
+    defaultData: {
+        highScores: {
+            classic: 0,
+            endless: 0,
+            timeattack: 0
+        },
+        totalCoins: 0,
+        settings: {
+            language: 'en',
+            masterVolume: 50,
+            musicVolume: 70,
+            sfxVolume: 80,
+            quality: 'medium',
+            controlStyle: 'all'
+        },
+        unlockedSkins: ['default'],
+        currentSkin: 'default',
+        achievements: {},
+        stats: {
+            gamesPlayed: 0,
+            totalScore: 0,
+            totalCoins: 0,
+            totalJumps: 0,
+            totalDeaths: 0
+        }
+    },
+    
+    load() {
+        try {
+            const data = localStorage.getItem(this.STORAGE_KEY);
+            if (data) {
+                return JSON.parse(data);
+            }
+        } catch (e) {
+            console.error('Failed to load save data:', e);
+        }
+        return this.defaultData;
+    },
+    
+    save(data) {
+        try {
+            localStorage.setItem(this.STORAGE_KEY, JSON.stringify(data));
+        } catch (e) {
+            console.error('Failed to save data:', e);
+        }
+    },
+    
+    getSaveData() {
+        return this.load();
+    },
+    
+    saveSetting(key, value) {
+        const data = this.load();
+        data.settings[key] = value;
+        this.save(data);
+    },
+    
+    addCoins(amount) {
+        const data = this.load();
+        data.totalCoins += amount;
+        data.stats.totalCoins += amount;
+        this.save(data);
+    },
+    
+    spendCoins(amount) {
+        const data = this.load();
+        if (data.totalCoins >= amount) {
+            data.totalCoins -= amount;
+            this.save(data);
+            return true;
+        }
+        return false;
+    },
+    
+    getCoins() {
+        const data = this.load();
+        return data.totalCoins || 0;
+    },
+    
+    saveHighScore(mode, score) {
+        const data = this.load();
+        if (score > (data.highScores[mode] || 0)) {
+            data.highScores[mode] = score;
+            this.save(data);
+            return true; // New record
+        }
+        return false;
+    },
+    
+    getHighScore(mode) {
+        const data = this.load();
+        return data.highScores[mode] || 0;
+    },
+    
+    unlockSkin(skinId) {
+        const data = this.load();
+        if (!data.unlockedSkins.includes(skinId)) {
+            data.unlockedSkins.push(skinId);
+            this.save(data);
+        }
+    },
+    
+    isSkincUnlocked(skinId) {
+        const data = this.load();
+        return data.unlockedSkins.includes(skinId);
+    },
+    
+    setCurrentSkin(skinId) {
+        const data = this.load();
+        data.currentSkin = skinId;
+        this.save(data);
+    },
+    
+    getCurrentSkin() {
+        const data = this.load();
+        return data.currentSkin || 'default';
+    },
+    
+    incrementStat(stat) {
+        const data = this.load();
+        data.stats[stat] = (data.stats[stat] || 0) + 1;
+        this.save(data);
+    },
+    
+    resetProgress() {
+        if (confirm('Are you sure you want to reset ALL progress? This cannot be undone!')) {
+            localStorage.removeItem(this.STORAGE_KEY);
+            location.reload();
+        }
+    }
+};
+
+/* ========================================
+   PLAYER SYSTEM
+======================================== */
+
+const Player = {
+    // Position & Size
+    x: 100,
+    y: 0,
+    width: 40,
+    height: 40,
+    
+    // Physics
+    velocityY: 0,
+    gravity: 0.3,
+    jumpPower: -10,
+    isGrounded: false,
+    
+    // Visual
+    color: '#00f3ff',
+    rotation: 0,
+    scale: 1,
+    
+    // Animation
+    animationFrame: 0,
+    pulseScale: 1,
+    
+    // Power-ups
+    invincible: false,
+    invincibleTimer: 0,
+    
+    // Stats
+    jumps: 0,
+    
+    // Combo System
+    comboCount: 0,
+    comboTimer: 0,
+    comboMaxTime: 120,
+    maxCombo: 50,
+    
+    init() {
+        const groundY = EngineConfig.height - 100;
+        this.y = groundY - this.height;
+        this.velocityY = 0;
+        this.isGrounded = true;
+        this.rotation = 0;
+        this.invincible = false;
+        
+        // Load skin
+        this.applySkin(SaveSystem.getCurrentSkin());
+    },
+    
+    jump() {
+        if (this.isGrounded && !GameState.isPaused) {
+            this.velocityY = this.jumpPower;
+            this.isGrounded = false;
+            this.jumps++;
+            AudioEngine.playJump();
+            
+            // Create jump particles
+            ParticleSystem.createJumpParticles(this.x + this.width / 2, this.y + this.height);
+        }
+    },
+    
+    update() {
+        const groundY = EngineConfig.height - 100;
+
+        // ========================================
+        // DYNAMIC GRAVITY SYSTEM
+        // Light gravity when going up, Strong gravity when falling
+        // ========================================
+
+        // Base gravity value
+        const baseGravity = GameState.baseGravity;
+
+        // Apply different gravity based on movement direction
+        if (this.velocityY > 0) {
+            // FALLING: Apply strong gravity for faster descent
+            // This makes the player fall quickly, giving a sense of weight
+            this.velocityY += baseGravity * 2.5;
+        } else if (this.velocityY < 0) {
+            // JUMPING (going up): Apply light gravity for floaty feel
+            // This makes the jump feel lighter and more controllable
+            this.velocityY += baseGravity * 0.4;
+        } else {
+            // At peak of jump (velocityY = 0), apply minimal gravity
+            this.velocityY += baseGravity * 0.1;
+        }
+
+        this.y += this.velocityY;
+
+        // Ground collision
+        if (this.y + this.height >= groundY) {
+            this.y = groundY - this.height;
+            this.velocityY = 0;
+            this.isGrounded = true;
+            this.rotation = 0;
+        } else {
+            this.isGrounded = false;
+            this.rotation += 5; // Rotate while airborne
+        }
+
+        // Ceiling collision
+        if (this.y < 0) {
+            this.y = 0;
+            this.velocityY = 0;
+        }
+
+        // Animation
+        this.animationFrame++;
+        this.pulseScale = 1 + Math.sin(this.animationFrame * 0.1) * 0.05;
+
+        // Power-ups
+        if (this.invincible) {
+            this.invincibleTimer--;
+            if (this.invincibleTimer <= 0) {
+                this.invincible = false;
+            }
+        }
+    },
+    
+    draw(ctx) {
+        ctx.save();
+        
+        // Translate to player center
+        ctx.translate(this.x + this.width / 2, this.y + this.height / 2);
+        
+        // Rotation
+        if (!this.isGrounded) {
+            ctx.rotate((this.rotation * Math.PI) / 180);
+        }
+        
+        // Scale
+        ctx.scale(this.pulseScale, this.pulseScale);
+        
+        // Glow effect
+        if (this.invincible) {
+            ctx.shadowBlur = 40;
+            ctx.shadowColor = '#ffff00';
+        } else {
+            ctx.shadowBlur = EngineConfig.shadowBlur * EngineConfig.glowIntensity;
+            ctx.shadowColor = this.color;
+        }
+        
+        // Draw player
+        ctx.fillStyle = this.color;
+        ctx.fillRect(-this.width / 2, -this.height / 2, this.width, this.height);
+        
+        // Inner glow
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.3)';
+        ctx.fillRect(-this.width / 2 + 5, -this.height / 2 + 5, this.width - 10, this.height - 10);
+        
+        ctx.restore();
+        
+        // Trail effect
+        if (!this.isGrounded) {
+            ParticleSystem.createTrailParticle(this.x + this.width / 2, this.y + this.height / 2, this.color);
+        }
+    },
+    
+    applySkin(skinId) {
+        const skin = ShopSystem.skins.find(s => s.id === skinId);
+        if (skin) {
+            this.color = skin.color;
+        }
+    },
+    
+    getBounds() {
+        return {
+            x: this.x,
+            y: this.y,
+            width: this.width,
+            height: this.height
+        };
+    }
+};
+
+/* ========================================
+   OBSTACLE SYSTEM
+======================================== */
+
+const ObstacleManager = {
+    obstacles: [],
+    coins: [],
+    powerUps: [],
+    
+    obstacleTypes: [
+        { width: 40, height: 80, color: '#ff00ff', points: 10 },
+        { width: 60, height: 120, color: '#bc13fe', points: 20 },
+        { width: 30, height: 60, color: '#ff0040', points: 15 },
+    ],
+    
+    reset() {
+        this.obstacles = [];
+        this.coins = [];
+        this.powerUps = [];
+    },
+    
+    update() {
+        // Update obstacles
+        for (let i = this.obstacles.length - 1; i >= 0; i--) {
+            const obs = this.obstacles[i];
+            obs.x -= GameState.gameSpeed;
+            
+            // Remove if off-screen
+            if (obs.x + obs.width < 0) {
+                this.obstacles.splice(i, 1);
+                GameState.addScore(obs.points);
+            }
+        }
+        
+        // Update coins
+        for (let i = this.coins.length - 1; i >= 0; i--) {
+            const coin = this.coins[i];
+            coin.x -= GameState.gameSpeed;
+            coin.rotation += 5;
+            coin.bobOffset = Math.sin(coin.animationFrame++ * 0.1) * 5;
+            
+            // Check collision with player
+            if (this.checkCoinCollision(coin)) {
+                this.coins.splice(i, 1);
+                GameState.addCoins(1);
+                AudioEngine.playCoinCollect();
+                ParticleSystem.createCoinExplosion(coin.x, coin.y);
+                continue;
+            }
+            
+            // Remove if off-screen
+            if (coin.x + coin.size < 0) {
+                this.coins.splice(i, 1);
+            }
+        }
+        
+        // Update power-ups
+        for (let i = this.powerUps.length - 1; i >= 0; i--) {
+            const powerUp = this.powerUps[i];
+            powerUp.x -= GameState.gameSpeed;
+            powerUp.rotation += 3;
+            
+            // Check collision
+            if (this.checkPowerUpCollision(powerUp)) {
+                this.powerUps.splice(i, 1);
+                this.activatePowerUp(powerUp.type);
+                continue;
+            }
+            
+            // Remove if off-screen
+            if (powerUp.x + powerUp.size < 0) {
+                this.powerUps.splice(i, 1);
+            }
+        }
+        
+        // Spawn new obstacles
+        GameState.obstacleSpawnTimer++;
+        if (GameState.obstacleSpawnTimer >= GameState.obstacleSpawnInterval) {
+            this.spawnObstacle();
+            GameState.obstacleSpawnTimer = 0;
+            
+            // Randomly spawn coins
+            if (Math.random() < 0.3) {
+                this.spawnCoin();
+            }
+            
+            // Rarely spawn power-ups
+            if (Math.random() < 0.05) {
+                this.spawnPowerUp();
+            }
+        }
+    },
+    
+    draw(ctx) {
+        // Draw obstacles
+        this.obstacles.forEach(obs => {
+            ctx.save();
+            ctx.shadowBlur = 20;
+            ctx.shadowColor = obs.color;
+            ctx.fillStyle = obs.color;
+            ctx.fillRect(obs.x, obs.y, obs.width, obs.height);
+            
+            // Pattern
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.2)';
+            for (let i = 0; i < obs.height; i += 10) {
+                ctx.fillRect(obs.x, obs.y + i, obs.width, 2);
+            }
+            ctx.restore();
+        });
+        
+        // Draw coins
+        this.coins.forEach(coin => {
+            ctx.save();
+            ctx.translate(coin.x, coin.y + coin.bobOffset);
+            ctx.rotate((coin.rotation * Math.PI) / 180);
+            
+            ctx.shadowBlur = 15;
+            ctx.shadowColor = '#ffff00';
+            ctx.fillStyle = '#ffff00';
+            ctx.beginPath();
+            ctx.arc(0, 0, coin.size, 0, Math.PI * 2);
+            ctx.fill();
+            
+            // Inner shine
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.7)';
+            ctx.beginPath();
+            ctx.arc(-3, -3, coin.size / 3, 0, Math.PI * 2);
+            ctx.fill();
+            
+            ctx.restore();
+        });
+        
+        // Draw power-ups
+        this.powerUps.forEach(powerUp => {
+            ctx.save();
+            ctx.translate(powerUp.x, powerUp.y);
+            ctx.rotate((powerUp.rotation * Math.PI) / 180);
+            
+            ctx.shadowBlur = 20;
+            ctx.shadowColor = '#39ff14';
+            ctx.fillStyle = '#39ff14';
+            ctx.fillRect(-powerUp.size / 2, -powerUp.size / 2, powerUp.size, powerUp.size);
+            
+            ctx.restore();
+        });
+    },
+    
+    spawnObstacle() {
+        const type = this.obstacleTypes[Math.floor(Math.random() * this.obstacleTypes.length)];
+        const groundY = EngineConfig.height - 100;
+        
+        this.obstacles.push({
+            x: EngineConfig.width,
+            y: groundY - type.height,
+            width: type.width,
+            height: type.height,
+            color: type.color,
+            points: type.points
+        });
+    },
+    
+    spawnCoin() {
+        const groundY = EngineConfig.height - 100;
+        const minHeight = 100;
+        const maxHeight = groundY - 100;
+        
+        this.coins.push({
+            x: EngineConfig.width,
+            y: minHeight + Math.random() * (maxHeight - minHeight),
+            size: 15,
+            rotation: 0,
+            bobOffset: 0,
+            animationFrame: 0
+        });
+    },
+    
+    spawnPowerUp() {
+        const groundY = EngineConfig.height - 100;
+        
+        this.powerUps.push({
+            x: EngineConfig.width,
+            y: groundY - 150,
+            size: 30,
+            rotation: 0,
+            type: 'invincible'
+        });
+    },
+    
+    checkCollisions() {
+        if (Player.invincible) return false;
+        
+        const playerBounds = Player.getBounds();
+        
+        for (let obs of this.obstacles) {
+            if (this.checkCollision(playerBounds, obs)) {
+                return true;
+            }
+        }
+        
+        return false;
+    },
+    
+    checkCollision(rect1, rect2) {
+        return rect1.x < rect2.x + rect2.width &&
+               rect1.x + rect1.width > rect2.x &&
+               rect1.y < rect2.y + rect2.height &&
+               rect1.y + rect1.height > rect2.y;
+    },
+    
+    checkCoinCollision(coin) {
+        const playerBounds = Player.getBounds();
+        const dist = Math.hypot(
+            (playerBounds.x + playerBounds.width / 2) - coin.x,
+            (playerBounds.y + playerBounds.height / 2) - coin.y
+        );
+        return dist < (playerBounds.width / 2 + coin.size);
+    },
+    
+    checkPowerUpCollision(powerUp) {
+        const playerBounds = Player.getBounds();
+        return this.checkCollision(playerBounds, {
+            x: powerUp.x - powerUp.size / 2,
+            y: powerUp.y - powerUp.size / 2,
+            width: powerUp.size,
+            height: powerUp.size
+        });
+    },
+    
+    activatePowerUp(type) {
+        if (type === 'invincible') {
+            Player.invincible = true;
+            Player.invincibleTimer = 300; // 5 seconds at 60fps
+            AudioEngine.playPowerUp();
+            UIManager.showNotification('⭐ INVINCIBLE!', 'success');
+        }
+    }
+};
+
+/* ========================================
+   PARTICLE SYSTEM
+======================================== */
+
+const ParticleSystem = {
+    particles: [],
+    maxParticles: 500,
+    
+    update() {
+        for (let i = this.particles.length - 1; i >= 0; i--) {
+            const p = this.particles[i];
+            
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vy += p.gravity;
+            p.life--;
+            p.alpha = p.life / p.maxLife;
+            
+            if (p.life <= 0) {
+                this.particles.splice(i, 1);
+            }
+        }
+        
+        // Limit particle count
+        if (this.particles.length > this.maxParticles) {
+            this.particles = this.particles.slice(-this.maxParticles);
+        }
+    },
+    
+    draw(ctx) {
+        this.particles.forEach(p => {
+            ctx.save();
+            ctx.globalAlpha = p.alpha;
+            ctx.fillStyle = p.color;
+            
+            if (p.shape === 'circle') {
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                ctx.fill();
+            } else {
+                ctx.fillRect(p.x, p.y, p.size, p.size);
+            }
+            
+            ctx.restore();
+        });
+    },
+    
+    createParticle(x, y, color, vx, vy, size, life, gravity = 0.3) {
+        if (this.particles.length >= EngineConfig.particleCount) return;
+        
+        this.particles.push({
+            x, y, color,
+            vx, vy,
+            size,
+            life,
+            maxLife: life,
+            alpha: 1,
+            gravity,
+            shape: Math.random() > 0.5 ? 'circle' : 'square'
+        });
+    },
+    
+    createJumpParticles(x, y) {
+        for (let i = 0; i < 10; i++) {
+            this.createParticle(
+                x + (Math.random() - 0.5) * 20,
+                y,
+                Player.color,
+                (Math.random() - 0.5) * 4,
+                Math.random() * -3,
+                Math.random() * 5 + 3,
+                30
+            );
+        }
+    },
+    
+    createTrailParticle(x, y, color) {
+        if (Math.random() > 0.3) return;
+        
+        this.createParticle(
+            x + (Math.random() - 0.5) * 10,
+            y + (Math.random() - 0.5) * 10,
+            color,
+            (Math.random() - 0.5) * 2,
+            (Math.random() - 0.5) * 2,
+            Math.random() * 4 + 2,
+            20,
+            0.1
+        );
+    },
+    
+    createCoinExplosion(x, y) {
+        for (let i = 0; i < 20; i++) {
+            const angle = (Math.PI * 2 * i) / 20;
+            this.createParticle(
+                x,
+                y,
+                '#ffff00',
+                Math.cos(angle) * 4,
+                Math.sin(angle) * 4,
+                Math.random() * 4 + 2,
+                40,
+                0.2
+            );
+        }
+    },
+    
+    createCollisionExplosion(x, y) {
+        for (let i = 0; i < 50; i++) {
+            this.createParticle(
+                x,
+                y,
+                Math.random() > 0.5 ? '#ff0040' : '#ff6600',
+                (Math.random() - 0.5) * 10,
+                (Math.random() - 0.5) * 10,
+                Math.random() * 6 + 3,
+                60,
+                0.3
+            );
+        }
+    },
+    
+    createLevelUpExplosion() {
+        const centerX = EngineConfig.width / 2;
+        const centerY = EngineConfig.height / 2;
+        
+        for (let i = 0; i < 100; i++) {
+            const angle = (Math.PI * 2 * i) / 100;
+            const speed = 5 + Math.random() * 5;
+            this.createParticle(
+                centerX,
+                centerY,
+                ['#00f3ff', '#ff00ff', '#39ff14', '#ffff00'][Math.floor(Math.random() * 4)],
+                Math.cos(angle) * speed,
+                Math.sin(angle) * speed,
+                Math.random() * 8 + 4,
+                80,
+                0.1
+            );
+        }
+    },
+    
+    reset() {
+        this.particles = [];
+    }
+};
+
+/* ========================================
+   BACKGROUND SYSTEM
+======================================== */
+
+const BackgroundSystem = {
+    stars: [],
+    gridLines: [],
+    
+    init() {
+        // Create stars
+        for (let i = 0; i < 100; i++) {
+            this.stars.push({
+                x: Math.random() * EngineConfig.width,
+                y: Math.random() * EngineConfig.height,
+                size: Math.random() * 2 + 1,
+                speed: Math.random() * 0.5 + 0.2,
+                brightness: Math.random()
+            });
+        }
+        
+        // Create grid
+        for (let i = 0; i < 20; i++) {
+            this.gridLines.push({
+                x: Math.random() * EngineConfig.width,
+                speed: Math.random() * 2 + 1,
+                opacity: Math.random() * 0.3 + 0.1
+            });
+        }
+    },
+    
+    update() {
+        // Update stars
+        this.stars.forEach(star => {
+            star.x -= star.speed;
+            if (star.x < 0) {
+                star.x = EngineConfig.width;
+                star.y = Math.random() * EngineConfig.height;
+            }
+            star.brightness = 0.5 + Math.sin(Date.now() * 0.001 + star.x) * 0.5;
+        });
+        
+        // Update grid
+        this.gridLines.forEach(line => {
+            line.x -= line.speed;
+            if (line.x < 0) {
+                line.x = EngineConfig.width;
+            }
+        });
+    },
+    
+    draw(ctx) {
+        // Draw gradient background
+        const gradient = ctx.createLinearGradient(0, 0, 0, EngineConfig.height);
+        gradient.addColorStop(0, '#0a0a1a');
+        gradient.addColorStop(0.5, '#1a0a2a');
+        gradient.addColorStop(1, '#0a0a0a');
+        ctx.fillStyle = gradient;
+        ctx.fillRect(0, 0, EngineConfig.width, EngineConfig.height);
+        
+        // Draw stars
+        this.stars.forEach(star => {
+            ctx.fillStyle = `rgba(255, 255, 255, ${star.brightness})`;
+            ctx.beginPath();
+            ctx.arc(star.x, star.y, star.size, 0, Math.PI * 2);
+            ctx.fill();
+        });
+        
+        // Draw grid lines
+        ctx.strokeStyle = 'rgba(0, 243, 255, 0.1)';
+        ctx.lineWidth = 1;
+        this.gridLines.forEach(line => {
+            ctx.globalAlpha = line.opacity;
+            ctx.beginPath();
+            ctx.moveTo(line.x, 0);
+            ctx.lineTo(line.x, EngineConfig.height);
+            ctx.stroke();
+        });
+        ctx.globalAlpha = 1;
+        
+        // Draw ground
+        const groundY = EngineConfig.height - 100;
+        const groundGradient = ctx.createLinearGradient(0, groundY, 0, EngineConfig.height);
+        groundGradient.addColorStop(0, 'rgba(0, 243, 255, 0.3)');
+        groundGradient.addColorStop(1, 'rgba(0, 243, 255, 0.1)');
+        ctx.fillStyle = groundGradient;
+        ctx.fillRect(0, groundY, EngineConfig.width, EngineConfig.height - groundY);
+        
+        // Ground line
+        ctx.strokeStyle = '#00f3ff';
+        ctx.lineWidth = 3;
+        ctx.shadowBlur = 10;
+        ctx.shadowColor = '#00f3ff';
+        ctx.beginPath();
+        ctx.moveTo(0, groundY);
+        ctx.lineTo(EngineConfig.width, groundY);
+        ctx.stroke();
+        ctx.shadowBlur = 0;
+    }
+};
+
+/* ========================================
+   SHOP SYSTEM
+======================================== */
+
+const ShopSystem = {
+    skins: [
+        { id: 'default', name: 'Default Cyan', color: '#00f3ff', price: 0, unlocked: true },
+        { id: 'pink', name: 'Hot Pink', color: '#ff00ff', price: 100, unlocked: false },
+        { id: 'purple', name: 'Purple Rain', color: '#bc13fe', price: 150, unlocked: false },
+        { id: 'green', name: 'Toxic Green', color: '#39ff14', price: 200, unlocked: false },
+        { id: 'orange', name: 'Blazing Orange', color: '#ff6600', price: 250, unlocked: false },
+        { id: 'red', name: 'Blood Red', color: '#ff0040', price: 300, unlocked: false },
+        { id: 'yellow', name: 'Electric Yellow', color: '#ffff00', price: 350, unlocked: false },
+        { id: 'white', name: 'Pure White', color: '#ffffff', price: 500, unlocked: false },
+        { id: 'rainbow', name: 'Rainbow (Animated)', color: '#00f3ff', price: 1000, unlocked: false, special: true }
+    ],
+    
+    init() {
+        // Load unlocked skins
+        const saveData = SaveSystem.getSaveData();
+        this.skins.forEach(skin => {
+            if (saveData.unlockedSkins && saveData.unlockedSkins.includes(skin.id)) {
+                skin.unlocked = true;
+            }
+        });
+        
+        this.renderShop();
+    },
+    
+    renderShop() {
+        const grid = document.getElementById('shopGrid');
+        grid.innerHTML = '';
+        
+        const totalCoins = SaveSystem.getCoins();
+        document.getElementById('shopCoins').textContent = totalCoins;
+        
+        this.skins.forEach(skin => {
+            const item = document.createElement('div');
+            item.className = 'shop-item' + (skin.unlocked ? '' : ' shop-item-locked');
+            
+            item.innerHTML = `
+                <div class="shop-item-preview" style="background: ${skin.color}">
+                    ${skin.special ? '🌈' : ''}
+                </div>
+                <div class="shop-item-name">${skin.name}</div>
+                <div class="shop-item-price">
+                    ${skin.unlocked ? '✅ OWNED' : `💰 ${skin.price} Coins`}
+                </div>
+            `;
+            
+            if (skin.unlocked) {
+                const btn = document.createElement('button');
+                btn.className = 'btn btn-success';
+                btn.textContent = 'EQUIP';
+                btn.onclick = () => this.equipSkin(skin.id);
+                item.appendChild(btn);
+            } else if (totalCoins >= skin.price) {
+                const btn = document.createElement('button');
+                btn.className = 'btn';
+                btn.textContent = 'BUY';
+                btn.onclick = () => this.buySkin(skin.id);
+                item.appendChild(btn);
+            } else {
+                const btn = document.createElement('button');
+                btn.className = 'btn';
+                btn.disabled = true;
+                btn.style.opacity = '0.5';
+                btn.textContent = 'NOT ENOUGH COINS';
+                item.appendChild(btn);
+            }
+            
+            grid.appendChild(item);
+        });
+    },
+    
+    buySkin(skinId) {
+        const skin = this.skins.find(s => s.id === skinId);
+        if (!skin) return;
+        
+        if (SaveSystem.spendCoins(skin.price)) {
+            skin.unlocked = true;
+            SaveSystem.unlockSkin(skinId);
+            AudioEngine.playUnlock();
+            UIManager.showNotification(`🎉 Unlocked ${skin.name}!`, 'success');
+            this.renderShop();
+            AchievementSystem.checkAchievement('skins', this.skins.filter(s => s.unlocked).length);
+        }
+    },
+    
+    equipSkin(skinId) {
+        SaveSystem.setCurrentSkin(skinId);
+        Player.applySkin(skinId);
+        AudioEngine.playClick();
+        UIManager.showNotification('✅ Skin equipped!', 'success');
+    }
+};
+
+/* ========================================
+   ACHIEVEMENT SYSTEM
+======================================== */
+
+const AchievementSystem = {
+    achievements: [
+        { id: 'first_jump', name: 'First Jump', desc: 'Jump for the first time', icon: '🦘', unlocked: false, type: 'jumps', requirement: 1 },
+        { id: 'score_100', name: 'Beginner', desc: 'Reach 100 points', icon: '🎯', unlocked: false, type: 'score', requirement: 100 },
+        { id: 'score_500', name: 'Intermediate', desc: 'Reach 500 points', icon: '🎖️', unlocked: false, type: 'score', requirement: 500 },
+        { id: 'score_1000', name: 'Expert', desc: 'Reach 1000 points', icon: '🏅', unlocked: false, type: 'score', requirement: 1000 },
+        { id: 'score_5000', name: 'Master', desc: 'Reach 5000 points', icon: '👑', unlocked: false, type: 'score', requirement: 5000 },
+        { id: 'coin_100', name: 'Wealthy', desc: 'Collect 100 coins', icon: '💰', unlocked: false, type: 'coins', requirement: 100 },
+        { id: 'level_5', name: 'Level Up', desc: 'Reach level 5', icon: '⬆️', unlocked: false, type: 'level', requirement: 5 },
+        { id: 'level_10', name: 'High Achiever', desc: 'Reach level 10', icon: '🚀', unlocked: false, type: 'level', requirement: 10 },
+        { id: 'games_10', name: 'Persistent', desc: 'Play 10 games', icon: '🎮', unlocked: false, type: 'games', requirement: 10 },
+        { id: 'skins_5', name: 'Fashionista', desc: 'Unlock 5 skins', icon: '👔', unlocked: false, type: 'skins', requirement: 5 }
+    ],
+    
+    init() {
+        // Load unlocked achievements
+        const saveData = SaveSystem.getSaveData();
+        if (saveData.achievements) {
+            this.achievements.forEach(ach => {
+                if (saveData.achievements[ach.id]) {
+                    ach.unlocked = true;
+                }
+            });
+        }
+        
+        this.renderAchievements();
+    },
+    
+    renderAchievements() {
+        const grid = document.getElementById('achievementsGrid');
+        grid.innerHTML = '';
+        
+        const unlockedCount = this.achievements.filter(a => a.unlocked).length;
+        document.getElementById('achievementCount').textContent = unlockedCount;
+        document.getElementById('achievementTotal').textContent = this.achievements.length;
+        
+        this.achievements.forEach(ach => {
+            const item = document.createElement('div');
+            item.className = 'achievement' + (ach.unlocked ? ' unlocked' : '');
+            
+            item.innerHTML = `
+                <div class="achievement-icon">${ach.icon}</div>
+                <div class="achievement-title">${ach.name}</div>
+                <div class="achievement-desc">${ach.desc}</div>
+            `;
+            
+            grid.appendChild(item);
+        });
+    },
+    
+    checkAchievement(type, value) {
+        this.achievements.forEach(ach => {
+            if (ach.type === type && !ach.unlocked && value >= ach.requirement) {
+                this.unlockAchievement(ach.id);
+            }
+        });
+    },
+    
+    unlockAchievement(achId) {
+        const ach = this.achievements.find(a => a.id === achId);
+        if (!ach || ach.unlocked) return;
+        
+        ach.unlocked = true;
+        
+        // Save
+        const saveData = SaveSystem.getSaveData();
+        if (!saveData.achievements) saveData.achievements = {};
+        saveData.achievements[achId] = true;
+        SaveSystem.save(saveData);
+        
+        // Notify
+        AudioEngine.playUnlock();
+        UIManager.showNotification(`🏆 Achievement Unlocked: ${ach.name}!`, 'success');
+        
+        // Reward
+        SaveSystem.addCoins(50);
+        UIManager.showNotification('💰 +50 Bonus Coins!', 'success');
+        
+        this.renderAchievements();
+    }
+};
+
+/* ========================================
+   LEADERBOARD SYSTEM
+======================================== */
+
+const LeaderboardSystem = {
+    leaderboards: {
+        classic: [],
+        endless: [],
+        timeattack: []
+    },
+    
+    init() {
+        this.loadLeaderboards();
+    },
+    
+    loadLeaderboards() {
+        // In a real game, this would fetch from a server
+        // For now, we'll use localStorage
+        const saved = localStorage.getItem('neonNebula_leaderboards');
+        if (saved) {
+            this.leaderboards = JSON.parse(saved);
+        }
+    },
+    
+    saveLeaderboards() {
+        localStorage.setItem('neonNebula_leaderboards', JSON.stringify(this.leaderboards));
+    },
+    
+    addScore(mode, name, score) {
+        this.leaderboards[mode].push({ name, score, date: Date.now() });
+        this.leaderboards[mode].sort((a, b) => b.score - a.score);
+        this.leaderboards[mode] = this.leaderboards[mode].slice(0, 10); // Keep top 10
+        this.saveLeaderboards();
+    },
+    
+    displayLeaderboard(mode) {
+        const list = document.getElementById('leaderboardList');
+        list.innerHTML = '';
+        
+        const board = this.leaderboards[mode] || [];
+        
+        if (board.length === 0) {
+            list.innerHTML = '<div style="text-align: center; color: rgba(255,255,255,0.5); padding: 2rem;">No scores yet. Be the first!</div>';
+            return;
+        }
+        
+        board.forEach((entry, i) => {
+            const item = document.createElement('div');
+            item.className = 'leaderboard-entry';
+            item.innerHTML = `
+                <div class="leaderboard-rank">#${i + 1}</div>
+                <div class="leaderboard-name">${entry.name || 'Anonymous'}</div>
+                <div class="leaderboard-score">${entry.score}</div>
+            `;
+            list.appendChild(item);
+        });
+    }
+};
+
+/* ========================================
+   UI MANAGER
+======================================== */
+
+const UIManager = {
+    init() {
+        // Hide loading screen
+        setTimeout(() => {
+            document.getElementById('loadingScreen').style.display = 'none';
+        }, 1000);
+        
+        // Initialize subsystems
+        ShopSystem.init();
+        AchievementSystem.init();
+        LeaderboardSystem.init();
+        
+        // Load settings
+        const saveData = SaveSystem.getSaveData();
+        if (saveData.settings) {
+            I18nSystem.setLanguage(saveData.settings.language);
+            AudioEngine.setMasterVolume(saveData.settings.masterVolume);
+            AudioEngine.setMusicVolume(saveData.settings.musicVolume);
+            AudioEngine.setSFXVolume(saveData.settings.sfxVolume);
+            EngineConfig.setQuality(saveData.settings.quality);
+            InputManager.setControlStyle(saveData.settings.controlStyle);
+            
+            document.getElementById('volRange').value = saveData.settings.masterVolume;
+            document.getElementById('musicVolRange').value = saveData.settings.musicVolume;
+            document.getElementById('sfxVolRange').value = saveData.settings.sfxVolume;
+            document.getElementById('qualitySelect').value = saveData.settings.quality;
+            document.getElementById('controlSelect').value = saveData.settings.controlStyle;
+        }
+    },
+    
+    updateHUD() {
+        document.getElementById('hudScore').textContent = Math.floor(GameState.score);
+        document.getElementById('hudLevel').textContent = GameState.level;
+        document.getElementById('hudCoins').textContent = SaveSystem.getCoins();
+        document.getElementById('hudHighScore').textContent = GameState.highScore;
+    },
+    
+    showSettings() {
+        AudioEngine.playClick();
+        document.getElementById('settingsPanel').classList.remove('hidden');
+    },
+    
+    hideSettings() {
+        AudioEngine.playClick();
+        document.getElementById('settingsPanel').classList.add('hidden');
+    },
+    
+    showShop() {
+        AudioEngine.playClick();
+        ShopSystem.renderShop();
+        document.getElementById('shopPanel').classList.remove('hidden');
+    },
+    
+    hideShop() {
+        AudioEngine.playClick();
+        document.getElementById('shopPanel').classList.add('hidden');
+    },
+    
+    showAchievements() {
+        AudioEngine.playClick();
+        AchievementSystem.renderAchievements();
+        document.getElementById('achievementsPanel').classList.remove('hidden');
+    },
+    
+    hideAchievements() {
+        AudioEngine.playClick();
+        document.getElementById('achievementsPanel').classList.add('hidden');
+    },
+    
+    showLeaderboard() {
+        AudioEngine.playClick();
+        LeaderboardSystem.displayLeaderboard('classic');
+        document.getElementById('leaderboardPanel').classList.remove('hidden');
+    },
+    
+    hideLeaderboard() {
+        AudioEngine.playClick();
+        document.getElementById('leaderboardPanel').classList.add('hidden');
+    },
+    
+    showTutorial() {
+        AudioEngine.playClick();
+        document.getElementById('tutorialPanel').classList.remove('hidden');
+    },
+    
+    hideTutorial() {
+        AudioEngine.playClick();
+        document.getElementById('tutorialPanel').classList.add('hidden');
+    },
+    
+    showGameOver(score, coins) {
+        const panel = document.getElementById('gameOverPanel');
+        document.getElementById('finalScore').textContent = Math.floor(score);
+        document.getElementById('coinsEarned').textContent = coins;
+        document.getElementById('bestScore').textContent = GameState.highScore;
+        
+        // Check if new record
+        const isNewRecord = SaveSystem.saveHighScore(GameState.gameMode, Math.floor(score));
+        if (isNewRecord) {
+            document.getElementById('newRecordBadge').classList.remove('hidden');
+            AudioEngine.playLevelUp();
+        } else {
+            document.getElementById('newRecordBadge').classList.add('hidden');
+        }
+        
+        panel.classList.remove('hidden');
+    },
+    
+    hideGameOver() {
+        document.getElementById('gameOverPanel').classList.add('hidden');
+    },
+    
+    showPause() {
+        document.getElementById('pausePanel').classList.remove('hidden');
+    },
+    
+    hidePause() {
+        document.getElementById('pausePanel').classList.add('hidden');
+    },
+    
+    returnToMenu() {
+        AudioEngine.playClick();
+        this.hideGameOver();
+        this.hidePause();
+        this.hideLeaderboard();
+        document.getElementById('hud').classList.add('hidden');
+        document.getElementById('startScreen').classList.remove('hidden');
+        GameState.isPlaying = false;
+        GameState.isPaused = false;
+    },
+    
+    showNotification(message, type = 'info') {
+        const notif = document.createElement('div');
+        notif.className = 'notification';
+        notif.textContent = message;
+        
+        if (type === 'success') {
+            notif.style.borderColor = '#39ff14';
+            notif.style.boxShadow = '0 0 30px rgba(57, 255, 20, 0.5)';
+        }
+        
+        document.body.appendChild(notif);
+        
+        setTimeout(() => {
+            notif.remove();
+        }, 3000);
+    }
+};
+
+/* ========================================
+   GAME CONTROLLER
+   Main Game Loop & Logic
+======================================== */
+
+const GameController = {
+    animationId: null,
+    
+    init() {
+        console.log('Initializing Neon Nebula Pro...');
+        
+        // Initialize engine
+        EngineConfig.init();
+        AudioEngine.init();
+        InputManager.init();
+        BackgroundSystem.init();
+        UIManager.init();
+        
+        // Initialize touch scrolling for panels
+        TouchScrolling.init();
+        
+        // Start render loop
+        this.startRenderLoop();
+        
+        console.log('Game initialized successfully!');
+    },
+    
+    startGame(mode) {
+        AudioEngine.playClick();
+        GameState.gameMode = mode;
+        GameState.reset();
+        GameState.isPlaying = true;
+        GameState.isPaused = false;
+        
+        // Get high score for this mode
+        GameState.highScore = SaveSystem.getHighScore(mode);
+        
+        // Reset systems
+        Player.init();
+        ObstacleManager.reset();
+        ParticleSystem.reset();
+        
+        // Update stats
+        SaveSystem.incrementStat('gamesPlayed');
+        
+        // Check achievements
+        const saveData = SaveSystem.getSaveData();
+        AchievementSystem.checkAchievement('games', saveData.stats.gamesPlayed);
+        
+        // Hide menu, show HUD
+        document.getElementById('startScreen').classList.add('hidden');
+        document.getElementById('hud').classList.remove('hidden');
+        UIManager.updateHUD();
+        
+        // Start music
+        AudioEngine.startBackgroundMusic();
+        
+        console.log(`Game started in ${mode} mode`);
+    },
+    
+    pauseGame() {
+        if (!GameState.isPlaying || GameState.isPaused) return;
+        
+        GameState.isPaused = true;
+        AudioEngine.playClick();
+        UIManager.showPause();
+    },
+    
+    resumeGame() {
+        if (!GameState.isPaused) return;
+        
+        GameState.isPaused = false;
+        AudioEngine.playClick();
+        UIManager.hidePause();
+    },
+    
+    restartGame() {
+        AudioEngine.playClick();
+        UIManager.hideGameOver();
+        UIManager.hidePause();
+        this.startGame(GameState.gameMode);
+    },
+    
+    gameOver() {
+        if (!GameState.isPlaying) return;
+        
+        GameState.isPlaying = false;
+        
+        // Create explosion
+        ParticleSystem.createCollisionExplosion(
+            Player.x + Player.width / 2,
+            Player.y + Player.height / 2
+        );
+        
+        // Play sound
+        AudioEngine.playGameOver();
+        
+        // Save stats
+        SaveSystem.incrementStat('totalDeaths');
+        SaveSystem.incrementStat('totalScore');
+        
+        // Add to leaderboard
+        LeaderboardSystem.addScore(GameState.gameMode, 'Player', Math.floor(GameState.score));
+        
+        // Check achievements
+        AchievementSystem.checkAchievement('score', Math.floor(GameState.score));
+        AchievementSystem.checkAchievement('coins', SaveSystem.getCoins());
+        
+        // Hide HUD
+        document.getElementById('hud').classList.add('hidden');
+        
+        // Show game over
+        setTimeout(() => {
+            UIManager.showGameOver(GameState.score, GameState.coins);
+        }, 500);
+    },
+    
+    update() {
+        if (!GameState.isPlaying || GameState.isPaused) return;
+        
+        // ========================================
+        // GRADUAL DIFFICULTY INCREASE
+        // ========================================
+        
+        // Increase difficulty multiplier continuously during gameplay
+        GameState.difficultyMultiplier += GameState.difficultyIncreaseRate;
+        
+        // Gradually increase game speed based on difficulty
+        const targetSpeed = GameState.baseSpeed * Math.min(GameState.difficultyMultiplier, 5);
+        if (targetSpeed < GameState.maxSpeed) {
+            GameState.gameSpeed = targetSpeed;
+        }
+        
+        // Gradually decrease spawn interval based on difficulty
+        const targetInterval = 120 / Math.min(GameState.difficultyMultiplier, 4);
+        if (targetInterval > GameState.minSpawnInterval) {
+            GameState.obstacleSpawnInterval = Math.floor(targetInterval);
+        }
+        
+        // Update game objects
+        Player.update();
+        ObstacleManager.update();
+        ParticleSystem.update();
+        BackgroundSystem.update();
+        
+        // Check collisions
+        if (ObstacleManager.checkCollisions()) {
+            AudioEngine.playCollision();
+            this.gameOver();
+            return;
+        }
+        
+        // Time Attack mode
+        if (GameState.gameMode === 'timeattack') {
+            GameState.timeAttackTimer++;
+            if (GameState.timeAttackTimer >= 60) {
+                GameState.timeRemaining--;
+                GameState.timeAttackTimer = 0;
+                
+                if (GameState.timeRemaining <= 0) {
+                    this.gameOver();
+                }
+            }
+        }
+        
+        // Passive score
+        GameState.addScore(0.1);
+    },
+    
+    render() {
+        const ctx = EngineConfig.ctx;
+        
+        // Clear with fade effect
+        ctx.fillStyle = 'rgba(10, 10, 10, 0.2)';
+        ctx.fillRect(0, 0, EngineConfig.width, EngineConfig.height);
+        
+        // Draw game
+        BackgroundSystem.draw(ctx);
+        ParticleSystem.draw(ctx);
+        ObstacleManager.draw(ctx);
+        Player.draw(ctx);
+        
+        // Debug info (optional)
+        if (false) { // Set to true for debugging
+            ctx.fillStyle = 'white';
+            ctx.font = '12px monospace';
+            ctx.fillText(`FPS: ${Math.round(1000 / EngineConfig.deltaTime)}`, 10, 20);
+            ctx.fillText(`Obstacles: ${ObstacleManager.obstacles.length}`, 10, 35);
+            ctx.fillText(`Particles: ${ParticleSystem.particles.length}`, 10, 50);
+        }
+    },
+    
+    startRenderLoop() {
+        const loop = (currentTime) => {
+            // Calculate delta time
+            EngineConfig.deltaTime = currentTime - EngineConfig.lastFrameTime;
+            EngineConfig.lastFrameTime = currentTime;
+            
+            // Update & Render
+            this.update();
+            this.render();
+            
+            // Continue loop
+            this.animationId = requestAnimationFrame(loop);
+        };
+        
+        this.animationId = requestAnimationFrame(loop);
+    }
+};
+
+/* ========================================
+   INITIALIZATION
+======================================== */
+
+window.addEventListener('load', () => {
+    GameController.init();
+});
+
+// Prevent context menu
+document.addEventListener('contextmenu', e => e.preventDefault());
+
+// Prevent default touch behaviors
+document.addEventListener('touchmove', e => e.preventDefault(), { passive: false });
+
+</script>
+
+</body>
+</html>
